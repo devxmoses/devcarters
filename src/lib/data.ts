@@ -2,7 +2,7 @@ export const siteConfig = {
   name: "DevCarters",
   tagline: "Building apps and websites to expand your business",
   url: "https://www.devcarters.com",
-  email: "info@devcarters.com",
+  email: "emoparah@outlook.com",
   // Where the "email us instead" fallback on the contact form actually
   // sends to. Kept separate from the public-facing email above.
   formNotifyEmail: "emoparah@outlook.com",
