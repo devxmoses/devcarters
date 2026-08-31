@@ -18,7 +18,7 @@ export default function WorkPage() {
         description="These are concept projects, built to show range and process rather than a client roster. Every new engagement gets built with this same care — start yours and it could be featured here next."
       />
 
-      <section className="py-16 sm:py-20">
+      <section className="theme-light bg-ink py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-6 sm:px-8">
           <WorkGrid />
         </div>

@@ -54,7 +54,7 @@ export default function AboutPage() {
         description="DevCarters exists because too many small and mid-sized businesses get stuck choosing between an agency they can't afford and a page builder their business outgrows in a year."
       />
 
-      <section className="border-b border-border py-20 sm:py-28">
+      <section className="theme-light border-b border-border bg-ink py-20 sm:py-28">
         <div className="mx-auto max-w-3xl px-6 sm:px-8">
           <Reveal>
             <p className="text-balance font-display text-2xl font-medium leading-snug tracking-tight text-ink-fg sm:text-3xl">
@@ -109,14 +109,14 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="py-20 sm:py-28">
+      <section className="theme-light bg-ink py-20 sm:py-28">
         <div className="mx-auto max-w-6xl px-6 sm:px-8">
           <SectionHeading eyebrow="Stack" title="What we build with" />
           <RevealGroup className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {stackGroups.map((group) => (
               <RevealItem
                 key={group.label}
-                className="rounded-2xl border border-border bg-surface/50 p-6"
+                className="shadow-card rounded-2xl bg-surface p-6"
               >
                 <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-primary-soft">
                   {group.label}

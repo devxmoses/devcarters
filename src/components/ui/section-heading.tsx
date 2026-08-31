@@ -24,8 +24,7 @@ export function SectionHeading({
     >
       {eyebrow ? (
         <Reveal>
-          <div className="mb-4 flex items-center gap-3 text-xs font-mono uppercase tracking-[0.2em] text-primary-soft">
-            <span className="h-px w-6 bg-primary-soft/60" aria-hidden="true" />
+          <div className="mb-4 text-xs font-mono uppercase tracking-[0.2em] text-primary-soft">
             {eyebrow}
           </div>
         </Reveal>

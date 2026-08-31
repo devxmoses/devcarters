@@ -78,7 +78,7 @@ export function ContactForm() {
 
   if (status === "success") {
     return (
-      <div className="flex flex-col items-start gap-3 rounded-2xl border border-border bg-surface/60 p-8">
+      <div className="shadow-card flex flex-col items-start gap-3 rounded-2xl bg-surface p-8">
         <CheckCircle2 className="size-8 text-primary-soft" strokeWidth={1.75} />
         <h3 className="font-display text-lg font-semibold text-ink-fg">
           Message sent

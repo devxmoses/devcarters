@@ -15,8 +15,7 @@ export function PageHeader({
       <BlobField className="opacity-70" />
       <div className="relative mx-auto max-w-6xl px-6 pt-20 pb-16 sm:px-8 sm:pt-24 sm:pb-20">
         <Reveal>
-          <div className="flex items-center gap-3 text-xs font-mono uppercase tracking-[0.2em] text-primary-soft">
-            <span className="h-px w-6 bg-primary-soft/60" aria-hidden="true" />
+          <div className="text-xs font-mono uppercase tracking-[0.2em] text-primary-soft">
             {eyebrow}
           </div>
         </Reveal>

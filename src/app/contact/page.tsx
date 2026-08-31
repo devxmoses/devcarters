@@ -39,7 +39,7 @@ export default function ContactPage() {
         description="Share a few details about the project and we'll come back with real questions — not a form-letter reply."
       />
 
-      <section className="py-16 sm:py-20">
+      <section className="theme-light bg-ink py-16 sm:py-20">
         <div className="mx-auto grid max-w-6xl gap-16 px-6 sm:px-8 lg:grid-cols-[1fr_1.3fr] lg:gap-12">
           <div className="space-y-10">
             {infoItems.map((item, i) => (

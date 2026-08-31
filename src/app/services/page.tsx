@@ -20,7 +20,7 @@ export default function ServicesPage() {
         description="Each service can stand alone or combine into a full build — from first wireframe to a product your team maintains for years."
       />
 
-      <section className="py-4 sm:py-8">
+      <section className="theme-light bg-ink py-4 sm:py-8">
         <div className="mx-auto max-w-6xl divide-y divide-border px-6 sm:px-8">
           {services.map((service) => (
             <div
@@ -45,7 +45,7 @@ export default function ServicesPage() {
                   {service.points.map((point) => (
                     <li
                       key={point}
-                      className="flex items-start gap-3 rounded-xl border border-border bg-surface/50 px-4 py-3.5 text-sm text-ink-fg-muted"
+                      className="shadow-card flex items-start gap-3 rounded-xl bg-surface px-4 py-3.5 text-sm text-ink-fg-muted"
                     >
                       <Check
                         className="mt-0.5 size-4 shrink-0 text-primary-soft"

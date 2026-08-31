@@ -132,7 +132,19 @@ export const workItems = [
     description:
       "A finance operations dashboard concept for tracking multi-account cash flow — designed for a small ops team replacing a spreadsheet workflow.",
     stack: ["Next.js", "PostgreSQL", "Tailwind CSS"],
-    accent: "from-[#3D5AF6] to-[#6C7BFF]",
+    accent: "from-[#5170FF] to-[#8DA0FF]",
+    role: "Web application design & build",
+    timeline: "7 weeks, concept build",
+    problem:
+      "A small operations team was tracking cash flow across six bank accounts in a shared spreadsheet that broke every time two people edited it at once. Nobody had a single view of where money actually stood.",
+    approach: [
+      "Mapped the existing spreadsheet's logic first, so the new tool matched how the team already thought about the numbers instead of forcing a new mental model.",
+      "Designed a single dashboard view with per-account balances, a consolidated cash position, and a transaction log — replacing four separate spreadsheet tabs.",
+      "Built the data layer on PostgreSQL with a reconciliation flag on every transaction, so discrepancies surface immediately instead of at month-end.",
+      "Added role-based access so the finance lead can approve entries that a bookkeeper submits, mirroring the sign-off process they already used.",
+    ],
+    outcome:
+      "The concept demonstrates a workflow where closing the books moves from a days-long, error-prone spreadsheet exercise to a same-day review — the kind of internal tool a growing operations team eventually needs but rarely gets time to build properly.",
   },
   {
     id: "harbor-goods",
@@ -141,7 +153,19 @@ export const workItems = [
     description:
       "A direct-to-consumer storefront concept with custom product configuration, designed to replace a page builder that couldn't handle the catalog.",
     stack: ["Next.js", "Stripe", "Sanity"],
-    accent: "from-[#8B6BFF] to-[#3D5AF6]",
+    accent: "from-[#8B6BFF] to-[#5170FF]",
+    role: "E-commerce design & build",
+    timeline: "6 weeks, concept build",
+    problem:
+      "A direct-to-consumer brand had outgrown their page-builder storefront — every new product variant meant manually duplicating pages, and checkout couldn't handle configurable products at all.",
+    approach: [
+      "Modeled the product catalog in Sanity so variants, bundles, and configuration options are structured data instead of one-off pages.",
+      "Built a configurator flow where customers build a product through a few guided steps, with the price and preview updating live.",
+      "Wired checkout directly to Stripe, including saved payment methods and configuration data passed straight through to fulfillment.",
+      "Rebuilt the storefront on Next.js for server-rendered product pages — faster first load and clean indexing for search.",
+    ],
+    outcome:
+      "The concept shows a storefront that can add a new product line by editing structured content, not rebuilding pages — with a checkout flow built for the actual product, not bent around a template's limitations.",
   },
   {
     id: "fielder",
@@ -150,7 +174,19 @@ export const workItems = [
     description:
       "Scheduling software concept for field service teams — from UX flows through to a working prototype for dispatchers and technicians.",
     stack: ["React", "Node.js", "Figma"],
-    accent: "from-[#6C7BFF] to-[#8B6BFF]",
+    accent: "from-[#8DA0FF] to-[#8B6BFF]",
+    role: "Product design & prototype build",
+    timeline: "8 weeks, concept build",
+    problem:
+      "Field service dispatchers were assigning jobs over group texts and a whiteboard, with technicians finding out about schedule changes only when they called in.",
+    approach: [
+      "Ran the design phase around two roles with opposite needs — a dispatcher's day view for assigning and rearranging jobs, and a technician's simple mobile queue for what's next.",
+      "Wireframed and prototyped in Figma first, testing the drag-to-reassign flow before writing a line of application code.",
+      "Built the working prototype in React with a Node.js backend, focused on the assignment and status-update flows rather than every peripheral feature.",
+      "Designed status changes to sync in near real time, so a technician marking a job complete updates the dispatcher's board immediately.",
+    ],
+    outcome:
+      "The prototype demonstrates a scheduling flow that removes the group-text back-and-forth entirely — dispatchers assign from one board, technicians see their queue update live.",
   },
   {
     id: "atlas-clinic",
@@ -159,7 +195,19 @@ export const workItems = [
     description:
       "A conversion-focused site concept for a multi-location healthcare practice — built for speed, clarity, and appointment bookings.",
     stack: ["Next.js", "CMS", "SEO"],
-    accent: "from-[#3D5AF6] to-[#8B6BFF]",
+    accent: "from-[#5170FF] to-[#8B6BFF]",
+    role: "Marketing site design & build",
+    timeline: "3 weeks, concept build",
+    problem:
+      "A multi-location practice's site loaded slowly, buried its booking link three clicks deep, and gave every location the same generic page regardless of what patients there searched for.",
+    approach: [
+      "Restructured the site around one job: get a visitor to a booking action fast, with location-specific pages instead of one generic 'Locations' list.",
+      "Moved content into a CMS so non-technical staff can update hours, providers, and services per location without a developer.",
+      "Rebuilt on Next.js with static generation for the marketing pages, cutting load time significantly versus the previous build.",
+      "Corrected on-page SEO fundamentals — proper headings, schema markup for each location, and meta data that actually described the page.",
+    ],
+    outcome:
+      "The concept shows a structure where each location page is built to rank and convert on its own, with the booking action never more than one click away.",
   },
 ];
 

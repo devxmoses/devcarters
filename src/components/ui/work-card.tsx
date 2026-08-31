@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { workItems } from "@/lib/data";
 
@@ -5,7 +7,10 @@ type WorkItem = (typeof workItems)[number];
 
 export function WorkCard({ item }: { item: WorkItem }) {
   return (
-    <article className="group overflow-hidden rounded-2xl border border-border bg-surface/60 transition-colors hover:border-border-strong">
+    <Link
+      href={`/work/${item.id}`}
+      className="group block overflow-hidden rounded-2xl border border-border bg-surface/60 transition-colors hover:border-border-strong"
+    >
       <div
         className={cn(
           "relative flex aspect-[16/10] flex-col justify-between overflow-hidden bg-gradient-to-br p-5",
@@ -42,17 +47,23 @@ export function WorkCard({ item }: { item: WorkItem }) {
         <p className="mt-2 text-sm leading-relaxed text-ink-fg-muted">
           {item.description}
         </p>
-        <div className="mt-5 flex flex-wrap gap-2">
-          {item.stack.map((tech) => (
-            <span
-              key={tech}
-              className="rounded-full border border-border px-2.5 py-1 text-xs text-ink-fg-subtle"
-            >
-              {tech}
-            </span>
-          ))}
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap gap-2">
+            {item.stack.map((tech) => (
+              <span
+                key={tech}
+                className="rounded-full border border-border px-2.5 py-1 text-xs text-ink-fg-subtle"
+              >
+                {tech}
+              </span>
+            ))}
+          </div>
+          <span className="inline-flex items-center gap-1 text-xs font-medium text-ink-fg-muted transition-colors group-hover:text-primary-soft">
+            View case study
+            <ArrowUpRight className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </span>
         </div>
       </div>
-    </article>
+    </Link>
   );
 }

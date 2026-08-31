@@ -8,9 +8,9 @@
   --color-border: rgba(255, 255, 255, 0.08);
   --color-border-strong: rgba(255, 255, 255, 0.14);
 
-  --color-primary: #3d5af6;
-  --color-primary-2: #6c7bff;
-  --color-primary-soft: #7c93ff;
+  --color-primary: #5170ff;
+  --color-primary-2: #3d54e0;
+  --color-primary-soft: #91a6ff;
   --color-violet: #8b6bff;
 
   --color-ink-fg: #f5f6fb;
@@ -20,6 +20,36 @@
   --font-display: var(--font-space-grotesk);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+}
+
+/* Scoped light theme — applied to individual sections (not the whole
+   page) so dark and light blocks can alternate down a page. Everything
+   downstream reads these same custom properties via Tailwind's token
+   utilities (bg-ink, text-ink-fg, border-border, …), so nothing besides
+   this block needs to know a "light mode" exists. */
+.theme-light {
+  --color-ink: #ffffff;
+  --color-ink-2: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-2: #ffffff;
+  --color-border: rgba(11, 17, 32, 0.07);
+  --color-border-strong: rgba(11, 17, 32, 0.14);
+
+  --color-primary-soft: #3d54e0;
+
+  --color-ink-fg: #0b1120;
+  --color-ink-fg-muted: #565c78;
+  --color-ink-fg-subtle: #82869e;
+
+  color-scheme: light;
+}
+
+/* Elevation for card-like elements on white sections — shadow instead of
+   a border to separate them from the page. */
+.shadow-card {
+  box-shadow:
+    0 1px 2px rgba(16, 24, 40, 0.04),
+    0 12px 28px -14px rgba(16, 24, 40, 0.14);
 }
 
 @theme inline {

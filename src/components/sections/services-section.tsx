@@ -24,7 +24,10 @@ const icons: Record<string, typeof Code2> = {
 
 export function ServicesSection() {
   return (
-    <section id="services" className="border-b border-border py-24 sm:py-32">
+    <section
+      id="services"
+      className="theme-light border-b border-border bg-ink py-24 sm:py-32"
+    >
       <div className="mx-auto max-w-6xl px-6 sm:px-8">
         <div className="flex flex-col justify-between gap-8 sm:flex-row sm:items-end">
           <SectionHeading
@@ -48,9 +51,7 @@ export function ServicesSection() {
               <RevealItem key={service.id}>
                 <SpotlightCard className="h-full p-7">
                   <div className="flex items-start justify-between">
-                    <div className="flex size-11 items-center justify-center rounded-xl border border-border bg-surface-2">
-                      <Icon className="size-5 text-primary-soft" strokeWidth={1.75} />
-                    </div>
+                    <Icon className="size-6 text-primary-soft" strokeWidth={1.75} />
                     <span className="font-mono text-xs text-ink-fg-subtle">
                       {service.index}
                     </span>

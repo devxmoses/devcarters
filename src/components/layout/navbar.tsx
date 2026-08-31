@@ -38,12 +38,12 @@ export function Navbar() {
           : "border-b border-transparent bg-transparent"
       )}
     >
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6 sm:px-8">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6 sm:px-8 lg:h-20 lg:max-w-7xl lg:px-10">
         <Link href="/" className="shrink-0" aria-label="DevCarters home">
-          <Logo />
+          <Logo className="lg:gap-3" wordmarkClassName="lg:text-xl" />
         </Link>
 
-        <nav className="hidden items-center gap-8 md:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-9 md:flex lg:gap-10" aria-label="Primary">
           {navLinks.map((link) => {
             const active = pathname === link.href;
             return (
@@ -51,7 +51,7 @@ export function Navbar() {
                 key={link.href}
                 href={link.href}
                 className={cn(
-                  "relative text-sm font-medium text-ink-fg-muted transition-colors hover:text-ink-fg",
+                  "relative text-sm font-medium text-ink-fg-muted transition-colors hover:text-ink-fg lg:text-base",
                   active && "text-ink-fg"
                 )}
               >
@@ -65,7 +65,7 @@ export function Navbar() {
         </nav>
 
         <div className="hidden md:block">
-          <LinkButton href="/contact" withArrow>
+          <LinkButton href="/contact" withArrow className="lg:px-7 lg:py-3.5 lg:text-base">
             Start a project
           </LinkButton>
         </div>
@@ -73,7 +73,7 @@ export function Navbar() {
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
-          className="inline-flex items-center justify-center rounded-full border border-border p-2 text-ink-fg md:hidden"
+          className="inline-flex items-center justify-center p-2 text-ink-fg transition-colors hover:text-primary-soft md:hidden"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
         >

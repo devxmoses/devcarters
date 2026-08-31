@@ -4,11 +4,10 @@ import { ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const base =
-  "group relative inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-soft focus-visible:ring-offset-2 focus-visible:ring-offset-ink disabled:pointer-events-none disabled:opacity-50";
+  "group relative inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-soft focus-visible:ring-offset-2 focus-visible:ring-offset-ink disabled:pointer-events-none disabled:opacity-50";
 
 const variants = {
-  primary:
-    "bg-primary text-white hover:bg-primary-2 px-6 py-3 shadow-[0_0_0_1px_rgba(61,90,246,0.4)]",
+  primary: "bg-primary text-white hover:bg-primary-2 px-6 py-3",
   secondary:
     "bg-ink-fg text-ink hover:bg-white px-6 py-3",
   outline:
