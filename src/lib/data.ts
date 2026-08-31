@@ -152,6 +152,13 @@ const bytTradingGallery = Array.from(
   (_, i) => `/work/byt-trading/${String(i + 1).padStart(2, "0")}.png`
 );
 
+const roctalentsGallery = Array.from(
+  { length: 4 },
+  (_, i) => `/work/roctalents/${String(i + 1).padStart(2, "0")}.png`
+);
+
+// The first four items here are what the homepage features (see
+// WorkSection's slice(0, 4)); the rest still show up on the /work page.
 export const workItems: WorkItem[] = [
   {
     id: "skin-rx",
@@ -177,26 +184,26 @@ export const workItems: WorkItem[] = [
       "SkinRx now runs as a fully self-served storefront that customers browse, buy from, and check out on directly, live at skinrx-six.vercel.app.",
   },
   {
-    id: "atlas-clinic",
-    category: "Health",
-    title: "Atlas Clinic",
+    id: "roctalents",
+    category: "Talent & Entertainment",
+    title: "Roctalents",
     description:
-      "A conversion-focused site concept for a multi-location healthcare practice, built for speed, clarity, and appointment bookings.",
+      "A global talent and entertainment agency site, covering artist rosters, brand marketing, and project collaboration across sports, music, and comedy.",
     stack: ["Next.js", "CMS", "SEO"],
-    image: "/work/atlas-clinic.jpg",
-    accent: "from-[#5170FF] to-[#8B6BFF]",
+    image: roctalentsGallery[0],
+    images: roctalentsGallery,
     role: "Marketing site design & build",
-    timeline: "3 weeks, concept build",
+    timeline: "5 weeks",
     problem:
-      "A multi-location practice's site loaded slowly, buried its booking link three clicks deep, and gave every location the same generic page regardless of what patients there searched for.",
+      "Roctalents needed a site that read as an established global agency, showcasing represented talent across acting, music, sports, and comedy, alongside its own booking and sign-in flow for clients.",
     approach: [
-      "Restructured the site around one job: get a visitor to a booking action fast, with location-specific pages instead of one generic 'Locations' list.",
-      "Moved content into a CMS so non-technical staff can update hours, providers, and services per location without a developer.",
-      "Rebuilt on Next.js with static generation for the marketing pages, cutting load time significantly versus the previous build.",
-      "Corrected on-page SEO fundamentals: proper headings, schema markup for each location, and meta data that actually described the page.",
+      "Built a bold, editorial homepage anchored by talent photography instead of stock imagery or generic hero graphics.",
+      "Organized the agency's services (connecting talent, brand marketing, project collaboration) as a clear three-part breakdown on the homepage.",
+      "Structured a talent directory by category, actors, music, sports, comedy touring, so visitors can browse by the kind of work they need.",
+      "Added authenticated sign-in and booking flows so returning clients and represented talent have their own access points.",
     ],
     outcome:
-      "The concept shows a structure where each location page is built to rank and convert on its own, with the booking action never more than one click away.",
+      "The result is a site that reads like the global agency Roctalents actually is, with talent, services, and booking all reachable from a single, confident homepage.",
   },
   {
     id: "byt-trading",
@@ -242,6 +249,50 @@ export const workItems: WorkItem[] = [
     ],
     outcome:
       "The prototype demonstrates a scheduling flow that removes the group-text back-and-forth entirely: dispatchers assign from one board, technicians see their queue update live.",
+  },
+  {
+    id: "atlas-clinic",
+    category: "Health",
+    title: "Atlas Clinic",
+    description:
+      "A conversion-focused site concept for a multi-location healthcare practice, built for speed, clarity, and appointment bookings.",
+    stack: ["Next.js", "CMS", "SEO"],
+    image: "/work/atlas-clinic.jpg",
+    accent: "from-[#5170FF] to-[#8B6BFF]",
+    role: "Marketing site design & build",
+    timeline: "3 weeks, concept build",
+    problem:
+      "A multi-location practice's site loaded slowly, buried its booking link three clicks deep, and gave every location the same generic page regardless of what patients there searched for.",
+    approach: [
+      "Restructured the site around one job: get a visitor to a booking action fast, with location-specific pages instead of one generic 'Locations' list.",
+      "Moved content into a CMS so non-technical staff can update hours, providers, and services per location without a developer.",
+      "Rebuilt on Next.js with static generation for the marketing pages, cutting load time significantly versus the previous build.",
+      "Corrected on-page SEO fundamentals: proper headings, schema markup for each location, and meta data that actually described the page.",
+    ],
+    outcome:
+      "The concept shows a structure where each location page is built to rank and convert on its own, with the booking action never more than one click away.",
+  },
+  {
+    id: "haven-suites",
+    category: "Hospitality",
+    title: "Haven Suites",
+    description:
+      "A boutique hotel booking site concept, built around direct reservations and a photography-first presentation of rooms and amenities.",
+    stack: ["Next.js", "CMS", "Stripe"],
+    image: "/work/haven-suites.jpg",
+    accent: "from-[#8B6BFF] to-[#5170FF]",
+    role: "Marketing site design & build",
+    timeline: "4 weeks, concept build",
+    problem:
+      "A boutique hotel relied entirely on third-party booking platforms that took a commission on every reservation and buried the property among dozens of similar listings.",
+    approach: [
+      "Built a direct booking flow with live room availability and pricing, so guests can reserve without going through a commission-charging platform.",
+      "Designed room and amenity pages around real photography, letting the property's actual character carry the page instead of generic icons and bullet points.",
+      "Added a rate calendar showing price by date, so guests can see cost differences before picking dates instead of discovering them at checkout.",
+      "Wired payments to Stripe with a deposit-based booking flow matching how the property actually takes reservations.",
+    ],
+    outcome:
+      "The concept shows a booking experience that keeps guests, and the margin third-party platforms would have taken, directly with the property.",
   },
 ];
 
