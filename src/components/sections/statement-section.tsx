@@ -97,7 +97,7 @@ export function StatementSection() {
             <div className="mt-6 max-w-lg space-y-4 text-balance text-base leading-relaxed text-ink-fg-muted">
               <p>
                 Customers trust and stay in your business by how easy and stress free it is to get what they want and the quality of service they receive.
-                If the only way to find out what you have is to roam around your area to find your store or start waiting for you to reply them back on socials, they would just leave you behind in this modern
+                If the only way to find out what you have is to roam around your area to find your store or start waiting for you to reply them back on social media, they would just leave you behind in this modern
                 era and go with whatever they can check out anwyhere they are and at anytime.
               </p>
               <p>
@@ -110,10 +110,24 @@ export function StatementSection() {
             </div>
           </Reveal>
 
+          <Reveal delay={0.18}>
+            <p className="mt-6 max-w-lg text-balance text-sm leading-relaxed text-ink-fg-subtle">
+              Know a business that needs exactly this?{" "}
+              <span className="text-ink-fg-muted">
+                Refer them and earn a commission when the project closes.
+              </span>
+            </p>
+          </Reveal>
+
           <Reveal delay={0.24}>
-            <LinkButton href="/contact" withArrow className="mt-9">
-              Let&apos;s build yours
-            </LinkButton>
+            <div className="mt-7 flex flex-col gap-4 sm:flex-row sm:items-center">
+              <LinkButton href="/contact" withArrow>
+                Let&apos;s build yours
+              </LinkButton>
+              <LinkButton href="/partners" variant="outline" withArrow>
+                Refer a business, earn
+              </LinkButton>
+            </div>
           </Reveal>
         </div>
 
