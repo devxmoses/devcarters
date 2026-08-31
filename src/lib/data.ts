@@ -2,7 +2,7 @@ export const siteConfig = {
   name: "DevCarters",
   tagline: "Building apps and websites to expand your business",
   url: "https://www.devcarters.com",
-  email: "mosesoparah@gmail.com",
+  email: "info@devcarters.com",
   description:
     "DevCarters designs and builds web applications, e-commerce platforms, and marketing sites for businesses that need to move fast without breaking their design.",
 };
@@ -164,7 +164,7 @@ export const workItems: WorkItem[] = [
     images: skinRxGallery,
     liveUrl: "https://skinrx-six.vercel.app",
     role: "E-commerce design & build",
-    timeline: "6 weeks",
+    timeline: "4 weeks",
     problem:
       "SkinRx needed an online storefront Nigerian customers could browse and check out from directly, with real product photography, local pricing, and delivery details, not a third-party marketplace listing.",
     approach: [
@@ -209,7 +209,7 @@ export const workItems: WorkItem[] = [
     images: bytTradingGallery,
     liveUrl: "https://byttrading.com",
     role: "Product design & full-stack build",
-    timeline: "10 weeks",
+    timeline: "6 weeks",
     problem:
       "BYT Trading needed a public site that explained its fixed-cycle trading bots in plain terms, alongside a client dashboard where subscribers could track balances, trade volume, and cycle performance without waiting on a support message.",
     approach: [

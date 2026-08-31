@@ -43,7 +43,7 @@ export function Hero() {
 
         <div className="relative mx-auto flex min-h-[85vh] max-w-6xl flex-col justify-center px-6 pt-32 pb-24 sm:px-8 sm:pt-36">
           <Reveal>
-            <div className="inline-flex w-fit items-center gap-2 rounded-full border border-border-strong bg-surface/60 px-3.5 py-1.5 text-xs font-medium text-ink-fg-muted backdrop-blur">
+            <div className="hidden iline-flex w-fit items-center gap-2 rounded-full border border-border-strong bg-surface/60 px-3.5 py-1.5 text-xs font-medium text-ink-fg-muted backdrop-blur">
               <span className="relative flex size-1.5">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary-soft opacity-75" />
                 <span className="relative inline-flex size-1.5 rounded-full bg-primary-soft" />
@@ -62,8 +62,7 @@ export function Hero() {
           <Reveal delay={0.16}>
             <p className="mt-7 max-w-lg text-balance text-lg leading-relaxed text-ink-fg-muted">
               Your business needs a place where customers can find you, see
-              what you offer, reach you and order from anwyere without needing to track down
-              your store first everytime. DevCarters designs and builds services for
+              what you offer, reach you and order from anwyere. We design and builds services for
               businesses that need to move fast in this modern era
             </p>
           </Reveal>

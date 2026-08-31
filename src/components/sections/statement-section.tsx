@@ -1,7 +1,17 @@
-import { TrendingUp } from "lucide-react";
+import { TrendingUp, Users } from "lucide-react";
 import { LinkButton } from "@/components/ui/button";
 import { BlobField } from "@/components/ui/blob-field";
 import { Reveal } from "@/components/ui/reveal";
+
+const barColors = [
+  "bg-primary/60",
+  "bg-violet/60",
+  "bg-primary-soft/70",
+  "bg-primary/70",
+  "bg-violet/70",
+  "bg-primary-soft/80",
+  "bg-gradient-to-t from-primary to-violet",
+];
 
 function DeliveryVisual() {
   return (
@@ -18,22 +28,27 @@ function DeliveryVisual() {
       <div className="flex flex-col gap-4 p-5 sm:p-6">
         <div className="grid grid-cols-2 gap-3">
           <div className="rounded-xl border border-border bg-surface-2/60 p-3.5">
-            <div className="h-2 w-1/2 rounded-full bg-ink-fg-subtle/40" />
+            <div className="flex items-center gap-1.5 text-[11px] text-ink-fg-subtle">
+              <Users className="size-3 text-primary-soft" strokeWidth={2} />
+              website visitors
+            </div>
             <div className="mt-3 font-display text-lg font-semibold text-ink-fg">
-              1.1s
+              12.4K
             </div>
             <div className="mt-0.5 text-[11px] text-ink-fg-subtle">
-              page load time
+              first 90 days live
             </div>
           </div>
           <div className="rounded-xl border border-border bg-surface-2/60 p-3.5">
-            <div className="h-2 w-2/3 rounded-full bg-ink-fg-subtle/40" />
-            <div className="mt-3 font-display text-lg font-semibold text-ink-fg">
-              100
+            <div className="flex items-center gap-1.5 text-[11px] text-ink-fg-subtle">
+              <TrendingUp className="size-3 text-violet" strokeWidth={2} />
+              tracked sales
             </div>
-            <div className="mt-0.5 flex items-center gap-1 text-[11px] text-primary-soft">
-              <TrendingUp className="size-3" strokeWidth={2} />
-              performance score
+            <div className="mt-3 font-display text-lg font-semibold text-ink-fg">
+              ₦3.6M
+            </div>
+            <div className="mt-0.5 text-[11px] text-ink-fg-subtle">
+              from the site alone
             </div>
           </div>
         </div>
@@ -44,13 +59,13 @@ function DeliveryVisual() {
             {[35, 55, 45, 70, 60, 85, 95].map((h, i) => (
               <span
                 key={i}
-                className="flex-1 rounded-t-sm bg-gradient-to-t from-primary/70 to-primary-soft"
+                className={`flex-1 rounded-t-sm ${barColors[i % barColors.length]}`}
                 style={{ height: `${h}%` }}
               />
             ))}
           </div>
           <div className="mt-2 text-[11px] text-ink-fg-subtle">
-            Visitor engagement, first 7 days after launch
+            Visitors and sales, first 90 days after launch
           </div>
         </div>
       </div>
@@ -77,15 +92,14 @@ export function StatementSection() {
           <Reveal delay={0.12}>
             <div className="mt-6 max-w-lg space-y-4 text-balance text-base leading-relaxed text-ink-fg-muted">
               <p>
-                Customers decide to trust and rely on your business by how easy and stress free it is to get what they want and the quality of what they receive.
-                If the only way to find out what you have is to find your store only when they pass your area, they would just leave you behind in this modern
-                era and go with whoever they can check out what they need at anytime, from anywhere they are, like the comfort of their home, work place or leisure area.
+                Customers trust and retain in your business by how easy and stress free it is to get what they want and the quality of what they receive.
+                If the only way to find out what you have is to roam around your area to find your store or start waiting for you to reply them back on socials, they would just leave you behind in this modern
+                era and go with whatever they can check out anwyhere they are and at anytime.
               </p>
               <p>
-                A website puts you in that comparison, it shows up when
-                someone searches for what you do, letting them see your
-                work and reach out to you without a phone call. This gives them
-                a way to buy or make orders before they even leave the
+                A website puts you in that comparison, where anyone can search for what you do, view your
+                products and services, and reach out to you. This gives them
+                a way to buy or make orders they want before they even leave the
                 house or wherever they are.
               </p>
              
