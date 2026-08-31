@@ -4,7 +4,7 @@ import { WorkGrid } from "@/components/sections/work-grid";
 import { CtaSection } from "@/components/sections/cta-section";
 
 export const metadata: Metadata = {
-  title: "Work",
+  title: "Works",
   description:
     "Live client work and illustrative concept builds from DevCarters, spanning web applications, e-commerce, and marketing sites.",
 };
@@ -13,7 +13,7 @@ export default function WorkPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Work"
+        eyebrow="Works"
         title="A look at how we build"
         description="A mix of live client work and concept projects, built to show range and process. Every new engagement gets built with this same care, so start yours and it could be featured here next."
       />

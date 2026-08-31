@@ -45,7 +45,7 @@ function DeliveryVisual() {
               tracked sales
             </div>
             <div className="mt-3 font-display text-lg font-semibold text-ink-fg">
-              ₦3.6M
+              ₦33.6M
             </div>
             <div className="mt-0.5 text-[11px] text-ink-fg-subtle">
               from the site alone

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, Mail } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { Logo } from "@/components/ui/logo";
 import { navLinks, services, siteConfig } from "@/lib/data";
 
@@ -15,13 +15,6 @@ export function Footer() {
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-ink-fg-muted">
               {siteConfig.tagline}.
             </p>
-            <Link
-              href={`mailto:${siteConfig.email}`}
-              className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-ink-fg transition-colors hover:text-primary-soft"
-            >
-              <Mail className="size-4" strokeWidth={2} />
-              {siteConfig.email}
-            </Link>
           </div>
 
           <div>
