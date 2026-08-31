@@ -68,11 +68,16 @@ export function Hero() {
           </Reveal>
 
           <Reveal delay={0.24}>
-            <div className="mt-10 flex flex-wrap items-center gap-4">
-              <LinkButton href="/contact" withArrow>
+            <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
+              <LinkButton href="/contact" withArrow className="w-full justify-center sm:w-auto">
                 Start a project
               </LinkButton>
-              <LinkButton href="/work" variant="outline" withArrow>
+              <LinkButton
+                href="/work"
+                variant="outline"
+                withArrow
+                className="w-full justify-center sm:w-auto"
+              >
                 See our work
               </LinkButton>
             </div>

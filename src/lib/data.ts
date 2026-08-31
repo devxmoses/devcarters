@@ -3,6 +3,9 @@ export const siteConfig = {
   tagline: "Building apps and websites to expand your business",
   url: "https://www.devcarters.com",
   email: "info@devcarters.com",
+  // Where the "email us instead" fallback on the contact form actually
+  // sends to. Kept separate from the public-facing email above.
+  formNotifyEmail: "emoparah@outlook.com",
   description:
     "DevCarters designs and builds web applications, e-commerce platforms, and marketing sites for businesses that need to move fast without breaking their design.",
 };

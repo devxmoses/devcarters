@@ -56,7 +56,7 @@ export async function POST(request: NextRequest) {
 
   const { name, projectType, budget, message } = parsed.data;
   const resendApiKey = process.env.RESEND_API_KEY;
-  const notifyEmail = process.env.CONTACT_EMAIL ?? siteConfig.email;
+  const notifyEmail = process.env.CONTACT_EMAIL ?? siteConfig.formNotifyEmail;
 
   // No email address is collected on this form (WhatsApp is the primary
   // channel), so this is a one-way notification: there's nothing to set

@@ -23,6 +23,10 @@ function DeliveryVisual() {
         <span className="ml-3 rounded-md bg-surface-2 px-2.5 py-1 font-mono text-[11px] text-ink-fg-subtle">
           yourbusiness.com
         </span>
+        <span className="relative ml-auto flex size-1.5">
+          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary-soft opacity-75" />
+          <span className="relative inline-flex size-1.5 rounded-full bg-primary-soft" />
+        </span>
       </div>
 
       <div className="flex flex-col gap-4 p-5 sm:p-6">
@@ -59,8 +63,8 @@ function DeliveryVisual() {
             {[35, 55, 45, 70, 60, 85, 95].map((h, i) => (
               <span
                 key={i}
-                className={`flex-1 rounded-t-sm ${barColors[i % barColors.length]}`}
-                style={{ height: `${h}%` }}
+                className={`flex-1 origin-bottom animate-bar-pulse rounded-t-sm ${barColors[i % barColors.length]}`}
+                style={{ height: `${h}%`, animationDelay: `${i * 0.15}s` }}
               />
             ))}
           </div>
