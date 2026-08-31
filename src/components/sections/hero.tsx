@@ -20,7 +20,7 @@ export function Hero() {
         aria-hidden="true"
         style={{
           background:
-            "linear-gradient(100deg, rgba(5,7,13,0.97) 0%, rgba(5,7,13,0.88) 40%, rgba(5,7,13,0.55) 75%, rgba(5,7,13,0.4) 100%)",
+            "linear-gradient(100deg, rgba(5,7,13,0.92) 0%, rgba(5,7,13,0.72) 40%, rgba(5,7,13,0.32) 75%, rgba(5,7,13,0.12) 100%)",
         }}
       />
       <div
