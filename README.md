@@ -1,36 +1,63 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# DevCarters
 
-## Getting Started
+Marketing site for DevCarters — built with Next.js 16 (App Router), React 19,
+TypeScript, and Tailwind CSS v4.
 
-First, run the development server:
+## Stack
+
+- **Framework:** Next.js (App Router, Turbopack)
+- **Styling:** Tailwind CSS v4, custom design tokens in `src/app/globals.css`
+- **Motion:** Framer Motion (`src/components/ui/reveal.tsx`)
+- **Forms:** react-hook-form + Zod validation
+- **Email:** Resend (contact form API route)
+- **Icons:** lucide-react
+
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Visit http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+src/
+  app/                  routes (App Router) — one folder per page
+    api/contact/        contact form submission handler
+  components/
+    layout/              navbar, footer
+    sections/            page sections (hero, services, work, faq, etc.)
+    ui/                  reusable primitives (button, logo, cards, reveal)
+    forms/               contact form
+  lib/
+    data.ts              all site copy — services, work items, FAQs, nav
+    validations.ts        Zod schemas
+    utils.ts              cn() class helper
+```
 
-## Learn More
+Site copy and content lives in `src/lib/data.ts` — edit that file to change
+services, FAQs, work items, or nav links without touching components.
 
-To learn more about Next.js, take a look at the following resources:
+## Contact form email
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The `/api/contact` route works out of the box: without any configuration it
+logs submissions to the server console. To actually send email, copy
+`.env.example` to `.env.local` and set:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+RESEND_API_KEY=       # from https://resend.com
+CONTACT_EMAIL=        # where submissions should be sent
+CONTACT_FROM_EMAIL=   # a verified sending address in Resend
+```
 
-## Deploy on Vercel
+## Deploying
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The project is a standard Next.js app — deploys as-is to Vercel, or anywhere
+that supports Node.js. Set the environment variables above in your host's
+dashboard for the contact form to send email in production.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Before going live, update `siteConfig.url` in `src/lib/data.ts` to the real
+production domain (used for metadata, sitemap, and robots.txt).

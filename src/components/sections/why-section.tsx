@@ -1,0 +1,39 @@
+import { MessageSquare, FileCheck, Unlock, ShieldCheck } from "lucide-react";
+import { SectionHeading } from "@/components/ui/section-heading";
+import { RevealGroup, RevealItem } from "@/components/ui/reveal";
+import { differentiators } from "@/lib/data";
+
+const icons = [MessageSquare, FileCheck, Unlock, ShieldCheck];
+
+export function WhySection() {
+  return (
+    <section className="border-b border-border bg-ink-2 py-24 sm:py-32">
+      <div className="mx-auto max-w-6xl px-6 sm:px-8">
+        <div className="grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+          <SectionHeading
+            eyebrow="Why DevCarters"
+            title="Built for businesses, not portfolios"
+            description="We turn down work that doesn't fit rather than overpromise. What we do take on gets built the way we'd build it for ourselves."
+          />
+
+          <RevealGroup className="grid gap-x-8 gap-y-10 sm:grid-cols-2">
+            {differentiators.map((item, i) => {
+              const Icon = icons[i];
+              return (
+                <RevealItem key={item.title}>
+                  <Icon className="size-5 text-primary-soft" strokeWidth={1.75} />
+                  <h3 className="mt-4 font-display text-base font-semibold text-ink-fg">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-ink-fg-muted">
+                    {item.description}
+                  </p>
+                </RevealItem>
+              );
+            })}
+          </RevealGroup>
+        </div>
+      </div>
+    </section>
+  );
+}
