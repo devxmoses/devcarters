@@ -327,7 +327,7 @@ export const faqs = [
   {
     question: "What does a typical project cost?",
     answer:
-      "It depends on scope: a marketing site and a multi-role web application are very different builds. After an initial call we send a fixed-price quote based on a written scope, so you know the number before anything starts.",
+      "Most projects start from ₦500,000, though a smaller-scope build can come in lower than that. It depends on scope: a marketing site and a multi-role web application are very different builds. After an initial call we send a fixed-price quote based on a written scope, so you know the number before anything starts.",
   },
   {
     question: "How long does a project take?",
