@@ -3,7 +3,7 @@ import { BlobField } from "@/components/ui/blob-field";
 
 export default function NotFound() {
   return (
-    <section className="relative flex min-h-[70vh] items-center justify-center overflow-hidden bg-noise">
+    <section className="relative flex min-h-[70vh] items-center justify-center overflow-hidden bg-noise pt-24">
       <BlobField />
       <div className="relative mx-auto max-w-md px-6 text-center">
         <span className="font-mono text-sm text-primary-soft">404</span>

@@ -1,9 +1,13 @@
-import { TrendingUp, Zap, MousePointerClick } from "lucide-react";
+import { Search, TrendingUp, Zap, MousePointerClick } from "lucide-react";
 import { BlobField } from "@/components/ui/blob-field";
 import { LinkButton } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
 
 const points = [
+  {
+    icon: Search,
+    text: "Show up when someone searches for what you do, instead of losing that moment to whichever competitor built a better site.",
+  },
   {
     icon: Zap,
     text: "A site that loads in under two seconds instead of losing visitors before it finishes loading.",
@@ -20,7 +24,7 @@ const points = [
 
 function DeliveryVisual() {
   return (
-    <div className="relative -rotate-2 overflow-hidden rounded-2xl border border-border-strong bg-surface shadow-[0_30px_80px_-20px_rgba(5,7,13,0.6)]">
+    <div className="relative overflow-hidden rounded-2xl border border-border-strong bg-surface shadow-[0_30px_80px_-20px_rgba(5,7,13,0.6)]">
       <div className="flex items-center gap-2 border-b border-border px-4 py-3">
         <span className="size-2.5 rounded-full bg-ink-fg-subtle/30" />
         <span className="size-2.5 rounded-full bg-ink-fg-subtle/30" />
@@ -81,21 +85,23 @@ export function StatementSection() {
         <div>
           <Reveal>
             <div className="text-xs font-mono uppercase tracking-[0.2em] text-primary-soft">
-              The standard
+              Why it matters
             </div>
           </Reveal>
           <Reveal delay={0.06}>
             <p className="mt-6 max-w-lg text-balance font-display text-3xl font-semibold leading-snug tracking-tight text-ink-fg sm:text-4xl">
-              A great website pays for itself.
+              Your website should be doing more of the selling.
             </p>
           </Reveal>
           <Reveal delay={0.12}>
             <p className="mt-6 max-w-lg text-balance text-base leading-relaxed text-ink-fg-muted">
-              Visitors decide whether to trust your business in the first
-              few seconds on your site — before they read a word of what
-              you offer. A slow, cluttered, or dated build quietly loses
-              that decision to a competitor. We build the version that
-              wins it instead.
+              Most visitors decide whether to trust a business in the
+              first few seconds on its site — and a fast, clear,
+              well-designed one turns that snap judgment in your favor
+              before you&apos;ve said a word. Whether you&apos;re launching
+              your first site or replacing one that&apos;s underselling
+              you, we build the version that actually earns the click,
+              the call, or the sale.
             </p>
           </Reveal>
 
@@ -117,7 +123,7 @@ export function StatementSection() {
 
           <Reveal delay={0.24}>
             <LinkButton href="/contact" withArrow className="mt-9">
-              Get a site that earns that trust
+              Let&apos;s build yours
             </LinkButton>
           </Reveal>
         </div>

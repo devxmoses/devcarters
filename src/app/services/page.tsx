@@ -16,7 +16,7 @@ export default function ServicesPage() {
     <>
       <PageHeader
         eyebrow="Services"
-        title="Six ways to work with us"
+        title="Five ways to work with us"
         description="Each service can stand alone or combine into a full build — from first wireframe to a product your team maintains for years."
       />
 

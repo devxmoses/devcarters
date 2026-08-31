@@ -1,23 +1,38 @@
+import Image from "next/image";
 import { LinkButton } from "@/components/ui/button";
-import { BlobField } from "@/components/ui/blob-field";
 import { Marquee } from "@/components/ui/marquee";
 import { Reveal } from "@/components/ui/reveal";
 import { techStack } from "@/lib/data";
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden border-b border-border bg-noise">
-      <BlobField />
+    <section className="relative overflow-hidden border-b border-border">
+      <Image
+        src="/hero-bg.jpg"
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        className="object-cover"
+      />
       <div
         className="pointer-events-none absolute inset-0"
         aria-hidden="true"
         style={{
           background:
-            "radial-gradient(60% 50% at 15% 100%, rgba(81,112,255,0.16), transparent 70%)",
+            "linear-gradient(100deg, rgba(5,7,13,0.97) 0%, rgba(5,7,13,0.88) 40%, rgba(5,7,13,0.55) 75%, rgba(5,7,13,0.4) 100%)",
+        }}
+      />
+      <div
+        className="pointer-events-none absolute inset-0"
+        aria-hidden="true"
+        style={{
+          background:
+            "linear-gradient(to top, #05070d 0%, transparent 30%)",
         }}
       />
 
-      <div className="relative mx-auto flex min-h-[80vh] max-w-6xl flex-col justify-center px-6 py-24 sm:px-8 sm:py-28">
+      <div className="relative mx-auto flex min-h-[85vh] max-w-6xl flex-col justify-center px-6 pt-32 pb-24 sm:px-8 sm:pt-36">
         <Reveal>
           <div className="inline-flex w-fit items-center gap-2 rounded-full border border-border-strong bg-surface/60 px-3.5 py-1.5 text-xs font-medium text-ink-fg-muted backdrop-blur">
             <span className="relative flex size-1.5">
@@ -55,7 +70,7 @@ export function Hero() {
         </Reveal>
       </div>
 
-      <div className="relative border-t border-border py-8">
+      <div className="relative border-t border-border bg-ink/60 py-8 backdrop-blur-sm">
         <Marquee items={techStack} />
       </div>
     </section>

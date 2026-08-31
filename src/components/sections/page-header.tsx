@@ -13,7 +13,7 @@ export function PageHeader({
   return (
     <section className="relative overflow-hidden border-b border-border bg-noise">
       <BlobField className="opacity-70" />
-      <div className="relative mx-auto max-w-6xl px-6 pt-20 pb-16 sm:px-8 sm:pt-24 sm:pb-20">
+      <div className="relative mx-auto max-w-6xl px-6 pt-32 pb-16 sm:px-8 sm:pt-36 sm:pb-20">
         <Reveal>
           <div className="text-xs font-mono uppercase tracking-[0.2em] text-primary-soft">
             {eyebrow}

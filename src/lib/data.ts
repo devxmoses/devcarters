@@ -16,34 +16,21 @@ export const navLinks = [
 
 export const services = [
   {
-    id: "web-apps",
+    id: "web-development",
     index: "01",
-    title: "Web Applications",
+    title: "Websites & Web Apps",
     summary:
-      "Full-stack products built on Next.js and React — dashboards, internal tools, and customer-facing platforms that hold up under real usage.",
+      "From a fast marketing site to a full web application — one team handles the range, so you're not managing multiple vendors as your needs grow.",
     points: [
-      "React / Next.js architecture",
-      "Authentication & role-based access",
+      "Marketing sites & landing pages",
+      "Next.js / React architecture",
+      "Dashboards & internal tools",
       "Database design & API integration",
-      "Admin panels & internal tooling",
-    ],
-  },
-  {
-    id: "marketing-sites",
-    index: "02",
-    title: "Marketing Sites",
-    summary:
-      "Fast, conversion-focused websites that make a small business look, and function, like a well-funded one.",
-    points: [
-      "Landing pages & multi-page sites",
-      "Copy-ready CMS integration",
-      "SEO-correct markup & performance",
-      "Analytics & conversion tracking",
     ],
   },
   {
     id: "ecommerce",
-    index: "03",
+    index: "02",
     title: "E-commerce",
     summary:
       "Storefronts wired to real payment and inventory systems, not page builders you'll outgrow in a year.",
@@ -56,7 +43,7 @@ export const services = [
   },
   {
     id: "product-design",
-    index: "04",
+    index: "03",
     title: "Product Design",
     summary:
       "Interface design grounded in how the product actually works — wireframes through to a shippable design system.",
@@ -65,6 +52,19 @@ export const services = [
       "Design systems & component libraries",
       "Brand-consistent UI design",
       "Prototyping & handoff",
+    ],
+  },
+  {
+    id: "seo-growth",
+    index: "04",
+    title: "SEO & Growth",
+    summary:
+      "Technical SEO, performance, and conversion fundamentals that turn traffic into revenue — not just rankings for their own sake.",
+    points: [
+      "Technical SEO & structured data",
+      "Core Web Vitals / performance tuning",
+      "Conversion-focused layout & copy",
+      "Analytics & goal tracking",
     ],
   },
   {
@@ -78,19 +78,6 @@ export const services = [
       "Feature iteration",
       "Performance & security audits",
       "Hosting & infrastructure",
-    ],
-  },
-  {
-    id: "consulting",
-    index: "06",
-    title: "Technical Consulting",
-    summary:
-      "An outside read on your stack, architecture, or a build already in progress — before it becomes expensive to fix.",
-    points: [
-      "Architecture review",
-      "Stack & vendor selection",
-      "Codebase audits",
-      "Scoping & estimation",
     ],
   },
 ];

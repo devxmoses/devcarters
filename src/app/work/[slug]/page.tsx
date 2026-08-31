@@ -43,7 +43,7 @@ export default async function WorkDetailPage({
     <>
       <section className="relative overflow-hidden border-b border-border bg-noise">
         <BlobField className="opacity-70" />
-        <div className="relative mx-auto max-w-6xl px-6 pt-16 pb-14 sm:px-8 sm:pt-20">
+        <div className="relative mx-auto max-w-6xl px-6 pt-32 pb-14 sm:px-8 sm:pt-36">
           <Reveal>
             <Link
               href="/work"

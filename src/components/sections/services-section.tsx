@@ -1,11 +1,10 @@
 import Link from "next/link";
 import {
-  Code2,
   Globe,
   ShoppingBag,
   PenTool,
+  TrendingUp,
   Wrench,
-  Compass,
   ArrowUpRight,
 } from "lucide-react";
 import { SectionHeading } from "@/components/ui/section-heading";
@@ -13,13 +12,12 @@ import { SpotlightCard } from "@/components/ui/spotlight-card";
 import { RevealGroup, RevealItem } from "@/components/ui/reveal";
 import { services } from "@/lib/data";
 
-const icons: Record<string, typeof Code2> = {
-  "web-apps": Code2,
-  "marketing-sites": Globe,
+const icons: Record<string, typeof Globe> = {
+  "web-development": Globe,
   ecommerce: ShoppingBag,
   "product-design": PenTool,
+  "seo-growth": TrendingUp,
   maintenance: Wrench,
-  consulting: Compass,
 };
 
 export function ServicesSection() {
@@ -32,7 +30,7 @@ export function ServicesSection() {
         <div className="flex flex-col justify-between gap-8 sm:flex-row sm:items-end">
           <SectionHeading
             eyebrow="What we do"
-            title="Six services, one accountable team"
+            title="Five services, one accountable team"
             description="Every engagement is scoped, designed, and built by people who write the code — not routed through layers of account management."
           />
           <Link
