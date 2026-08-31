@@ -24,7 +24,7 @@ function EarningsVisual() {
             ₦2,400,000
           </div>
           <div className="mt-0.5 text-[11px] text-ink-fg-subtle">
-            an e-commerce build, 12% tier
+            an e-commerce build
           </div>
         </div>
 
@@ -34,7 +34,7 @@ function EarningsVisual() {
             your commission
           </div>
           <div className="mt-3 bg-gradient-to-br from-primary-soft to-violet bg-clip-text font-display text-3xl font-semibold text-transparent">
-            ₦288,000
+            ₦240,000
           </div>
           <div className="mt-0.5 text-[11px] text-ink-fg-subtle">
             for one introduction, paid within 5 business days

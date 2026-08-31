@@ -382,12 +382,12 @@ export const partnerTiers = [
   },
   {
     range: "₦1,500,000 – ₦5,000,000",
-    commission: "12%",
+    commission: "10%",
     note: "E-commerce stores, booking systems, most web applications.",
   },
   {
     range: "₦5,000,000+",
-    commission: "15%",
+    commission: "10%",
     note: "SaaS products, multi-role platforms, larger custom builds.",
   },
 ];
@@ -432,7 +432,7 @@ export const partnerBenefits = [
   {
     title: "No ceiling on what you earn",
     description:
-      "Commission scales with project size and stacks across every business you refer. There's no monthly cap and no limit on how many introductions you make.",
+      "Commission stacks across every business you refer, with no monthly cap and no limit on how many introductions you make.",
   },
   {
     title: "Paid on retainers too",
@@ -455,7 +455,7 @@ export const partnerFaqs = [
   {
     question: "How much can I actually earn?",
     answer:
-      "It depends on project size and how many businesses you refer, there's no cap either way. One mid-sized project (₦1.5M–₦5M) pays a 12% commission: ₦180,000–₦600,000 from a single introduction.",
+      "It depends on the project's size, its commission tier, and how many businesses you refer, there's no cap either way. Check the tiers above for exact numbers: a single mid-sized referral (₦1.5M–₦5M) alone can be worth ₦150,000–₦500,000 at current rates.",
   },
   {
     question: "When do I get paid?",

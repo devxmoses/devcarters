@@ -11,7 +11,7 @@ import { PartnerApplySection } from "@/components/sections/partner-apply-section
 export const metadata: Metadata = {
   title: "Partnership Program",
   description:
-    "Refer a business to DevCarters and earn a real commission when the project closes, up to 15% per build plus 5% on every retainer afterward.",
+    "Refer a business to DevCarters and earn a real commission when the project closes, plus 5% on every retainer afterward.",
 };
 
 export default function PartnersPage() {

@@ -8,8 +8,8 @@ export function PartnerEarningsSection() {
       <div className="mx-auto max-w-6xl px-6 sm:px-8">
         <SectionHeading
           eyebrow="Earning structure"
-          title="Commission scales with the project, not a flat fee"
-          description="The bigger the build, the bigger the cut. Every tier is paid once the client's first payment lands, on top of a standing 5% on anything they pay us afterward."
+          title="A real commission on every project you bring in"
+          description="Every tier pays out once the client's first payment lands, on top of a standing 5% on anything they pay us afterward."
         />
 
         <RevealGroup className="mt-14 grid gap-6 sm:grid-cols-3">
