@@ -8,7 +8,7 @@ const base =
 
 const variants = {
   primary:
-    "bg-gradient-to-r from-primary-2 via-primary to-primary-2 text-white shadow-[0_1px_0_rgba(255,255,255,0.25)_inset,0_8px_20px_-8px_rgba(61,84,224,0.65)] hover:from-primary-2 hover:via-primary-soft hover:to-primary-2 px-6 py-3",
+    "bg-gradient-to-r from-primary to-primary-2 text-white shadow-[0_1px_0_rgba(255,255,255,0.25)_inset,0_8px_20px_-8px_rgba(61,84,224,0.55)] hover:from-primary-2 hover:to-primary-2 px-6 py-3",
   secondary:
     "bg-ink-fg text-ink hover:bg-white px-6 py-3",
   outline:
