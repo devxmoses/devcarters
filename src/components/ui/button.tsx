@@ -8,7 +8,7 @@ const base =
 
 const variants = {
   primary:
-    "overflow-hidden bg-gradient-to-r from-primary-2 via-primary to-primary-2 text-white shadow-[0_1px_0_rgba(255,255,255,0.25)_inset,0_8px_20px_-8px_rgba(61,84,224,0.65)] hover:from-primary-2 hover:via-primary-soft hover:to-primary-2 px-6 py-3",
+    "bg-gradient-to-r from-primary-2 via-primary to-primary-2 text-white shadow-[0_1px_0_rgba(255,255,255,0.25)_inset,0_8px_20px_-8px_rgba(61,84,224,0.65)] hover:from-primary-2 hover:via-primary-soft hover:to-primary-2 px-6 py-3",
   secondary:
     "bg-ink-fg text-ink hover:bg-white px-6 py-3",
   outline:
@@ -35,16 +35,10 @@ export function Button<T extends ElementType = "button">({
   const Tag = as ?? "button";
   return (
     <Tag className={cn(base, variants[variant], className)} {...props}>
-      {variant === "primary" ? (
-        <span
-          className="animate-shine pointer-events-none absolute inset-y-0 left-0 w-8 bg-gradient-to-r from-transparent via-white/35 to-transparent"
-          aria-hidden="true"
-        />
-      ) : null}
-      <span className="relative">{children}</span>
+      {children}
       {withArrow ? (
         <ArrowUpRight
-          className="relative size-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+          className="size-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
           strokeWidth={2}
         />
       ) : null}
