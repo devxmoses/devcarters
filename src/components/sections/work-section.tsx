@@ -7,7 +7,7 @@ import { workItems } from "@/lib/data";
 
 export function WorkSection() {
   return (
-    <section className="border-b border-border py-24 sm:py-32">
+    <section className="theme-light border-b border-border bg-ink py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-6 sm:px-8">
         <div className="flex flex-col justify-between gap-8 sm:flex-row sm:items-end">
           <SectionHeading

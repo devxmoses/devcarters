@@ -1,5 +1,6 @@
 import { Hero } from "@/components/sections/hero";
 import { ServicesSection } from "@/components/sections/services-section";
+import { StatementSection } from "@/components/sections/statement-section";
 import { ProcessSection } from "@/components/sections/process-section";
 import { WorkSection } from "@/components/sections/work-section";
 import { WhySection } from "@/components/sections/why-section";
@@ -11,9 +12,10 @@ export default function Home() {
     <>
       <Hero />
       <ServicesSection />
+      <StatementSection />
       <WorkSection />
-      <WhySection />
       <ProcessSection />
+      <WhySection />
       <FaqSection />
       <CtaSection />
     </>

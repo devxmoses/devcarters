@@ -9,7 +9,7 @@ export function WorkCard({ item }: { item: WorkItem }) {
   return (
     <Link
       href={`/work/${item.id}`}
-      className="group block overflow-hidden rounded-2xl border border-border bg-surface/60 transition-colors hover:border-border-strong"
+      className="shadow-card group block overflow-hidden rounded-2xl bg-surface transition-shadow hover:shadow-[0_2px_4px_rgba(16,24,40,0.05),0_16px_36px_-14px_rgba(16,24,40,0.2)]"
     >
       <div
         className={cn(
