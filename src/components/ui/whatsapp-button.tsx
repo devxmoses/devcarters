@@ -1,7 +1,7 @@
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 
 const DEFAULT_MESSAGE =
-  "Hi DevCarters, I'd like to talk about a project.";
+  "Hi DevCarters, I would like to talk about a project.";
 
 export function WhatsAppButton() {
   return (

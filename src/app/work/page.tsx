@@ -6,7 +6,7 @@ import { CtaSection } from "@/components/sections/cta-section";
 export const metadata: Metadata = {
   title: "Work",
   description:
-    "A set of illustrative concept builds from DevCarters, spanning web applications, e-commerce, product design, and marketing sites.",
+    "Live client work and illustrative concept builds from DevCarters, spanning web applications, e-commerce, and marketing sites.",
 };
 
 export default function WorkPage() {
@@ -15,7 +15,7 @@ export default function WorkPage() {
       <PageHeader
         eyebrow="Work"
         title="A look at how we build"
-        description="These are concept projects, built to show range and process rather than a client roster. Every new engagement gets built with this same care, so start yours and it could be featured here next."
+        description="A mix of live client work and concept projects, built to show range and process. Every new engagement gets built with this same care, so start yours and it could be featured here next."
       />
 
       <section className="theme-light bg-ink py-16 sm:py-20">

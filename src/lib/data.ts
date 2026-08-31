@@ -18,7 +18,7 @@ export const services = [
   {
     id: "web-development",
     index: "01",
-    title: "Websites & Web Apps",
+    title: "Apps and Web Services",
     summary:
       "From a fast marketing site to a full web application built on Next.js and React, one team handles the range, so you're not managing multiple vendors as your needs grow.",
     points: [
@@ -122,37 +122,68 @@ export const process = [
   },
 ];
 
-// Illustrative concept builds used to demonstrate range and approach —
-// not completed client engagements. Clearly labeled as "Concept" in the UI.
-export const workItems = [
+// A mix of live client work (marked with a liveUrl) and illustrative
+// concept builds used to demonstrate range and approach. Concepts are
+// clearly labeled "Concept" in the UI; live work links to the real site.
+type WorkItem = {
+  id: string;
+  category: string;
+  title: string;
+  description: string;
+  stack: string[];
+  image: string;
+  images?: string[];
+  liveUrl?: string;
+  accent?: string;
+  role: string;
+  timeline: string;
+  problem: string;
+  approach: string[];
+  outcome: string;
+};
+
+const skinRxGallery = Array.from(
+  { length: 9 },
+  (_, i) => `/work/skin-rx/${String(i + 1).padStart(2, "0")}.png`
+);
+
+const bytTradingGallery = Array.from(
+  { length: 18 },
+  (_, i) => `/work/byt-trading/${String(i + 1).padStart(2, "0")}.png`
+);
+
+export const workItems: WorkItem[] = [
   {
     id: "skin-rx",
-    category: "E-commerce",
+    category: "Beauty & Skincare",
     title: "Skin Rx",
     description:
-      "A skincare e-commerce concept built around routine-based product bundles and a quiz-driven, personalized shopping flow.",
-    stack: ["Next.js", "Stripe", "Sanity"],
-    accent: "from-[#8B6BFF] to-[#5170FF]",
+      "A skincare e-commerce storefront for the Nigerian market, from product catalog and checkout through to order tracking.",
+    stack: ["Next.js", "Paystack", "PostgreSQL"],
+    image: skinRxGallery[0],
+    images: skinRxGallery,
+    liveUrl: "https://skinrx-six.vercel.app",
     role: "E-commerce design & build",
-    timeline: "6 weeks, concept build",
+    timeline: "6 weeks",
     problem:
-      "A direct-to-consumer skincare brand's routine was scattered across generic product pages, with no guidance for customers who didn't know which combination of products actually suited their skin.",
+      "SkinRx needed an online storefront Nigerian customers could browse and check out from directly, with real product photography, local pricing, and delivery details, not a third-party marketplace listing.",
     approach: [
-      "Built a short skin-type quiz that routes customers straight to a matched product bundle instead of a generic catalog grid.",
-      "Modeled routines and bundles as structured content, so a morning routine or acne routine sells as one product with its own price and page.",
-      "Wired checkout to Stripe with subscription support for repeat-purchase products customers reorder monthly.",
-      "Designed product pages around ingredients and usage, the two things skincare shoppers actually decide on.",
+      "Built a full product catalog with categories, bestsellers, and a featured-product section, backed by real product photography.",
+      "Designed a checkout flow that collects delivery address and phone number and shows order totals in Naira with no hidden steps.",
+      "Added customer accounts with a guest checkout fallback, so first-time buyers aren't forced to register before they can order.",
+      "Built in social proof: customer ratings, review quotes, and trust indicators surfaced right on the homepage.",
     ],
     outcome:
-      "The concept shows a storefront that sells routines, not just individual products, guiding first-time visitors to the right bundle instead of leaving them to guess.",
+      "SkinRx now runs as a fully self-served storefront that customers browse, buy from, and check out on directly, live at skinrx-six.vercel.app.",
   },
   {
     id: "atlas-clinic",
-    category: "Marketing Site",
+    category: "Health",
     title: "Atlas Clinic",
     description:
       "A conversion-focused site concept for a multi-location healthcare practice, built for speed, clarity, and appointment bookings.",
     stack: ["Next.js", "CMS", "SEO"],
+    image: "/work/atlas-clinic.jpg",
     accent: "from-[#5170FF] to-[#8B6BFF]",
     role: "Marketing site design & build",
     timeline: "3 weeks, concept build",
@@ -169,32 +200,35 @@ export const workItems = [
   },
   {
     id: "byt-trading",
-    category: "Marketing Site",
+    category: "Finance",
     title: "BYT Trading",
     description:
-      "A business site concept for a trading and import-export company, built to read as established and make direct inquiry easy.",
-    stack: ["Next.js", "CMS", "SEO"],
-    accent: "from-[#5170FF] to-[#8DA0FF]",
-    role: "Marketing site design & build",
-    timeline: "3 weeks, concept build",
+      "A full-fledged algorithmic trading platform, with a marketing site and a client dashboard for live balances, trade volume, and bot performance.",
+    stack: ["Next.js", "FastAPI", "PostgreSQL"],
+    image: bytTradingGallery[0],
+    images: bytTradingGallery,
+    liveUrl: "https://byttrading.com",
+    role: "Product design & full-stack build",
+    timeline: "10 weeks",
     problem:
-      "A trading company's only online presence was a single static page with a phone number, giving prospective partners no way to see what they trade, where they operate, or why they should be trusted with a shipment.",
+      "BYT Trading needed a public site that explained its fixed-cycle trading bots in plain terms, alongside a client dashboard where subscribers could track balances, trade volume, and cycle performance without waiting on a support message.",
     approach: [
-      "Structured the site around what a prospective buyer or partner actually needs first: product categories, regions served, and how to start an inquiry.",
-      "Built a categorized catalog of trade goods with clear specifications instead of a single long page.",
-      "Added a direct inquiry flow that routes by product category, so a request reaches the right contact immediately.",
-      "Rebuilt on Next.js with fast, indexable pages so the company shows up when buyers search for what they trade.",
+      "Designed a marketing site structured around the three bot tiers, each with its own risk profile, target rate, and payout frequency stated up front.",
+      "Built a full client dashboard, not just a preview, with real-time balance, trade volume, and weekly profit, so subscribers can check performance without contacting support.",
+      "Built the trading and cycle logic in Python with FastAPI, with Next.js handling the marketing site and dashboard frontend.",
+      "Added a transparency panel that surfaces published target rates and cycle length before a visitor ever signs up.",
     ],
     outcome:
-      "The concept shows a business site that reads as an established trading operation, with clear categories and a direct inquiry path instead of a single page and a phone number.",
+      "The result is a full platform, marketing site plus dashboard, where the pitch (published rates, fixed cycles) and the product (a live dashboard showing exactly that) match, live at byttrading.com.",
   },
   {
     id: "fielder",
-    category: "Product Design + Build",
+    category: "Field Service",
     title: "Fielder",
     description:
       "Scheduling software concept for field service teams, from UX flows through to a working prototype for dispatchers and technicians.",
     stack: ["React", "Node.js", "Figma"],
+    image: "/work/fielder.jpg",
     accent: "from-[#8DA0FF] to-[#8B6BFF]",
     role: "Product design & prototype build",
     timeline: "8 weeks, concept build",
@@ -258,7 +292,7 @@ export const faqs = [
   {
     question: "What's your tech stack?",
     answer:
-      "Next.js and React on the frontend, Node.js on the backend, PostgreSQL for data, and Tailwind CSS for styling: a stack chosen for being fast, well-documented, and easy for another team to pick up later.",
+      "Next.js and React on the frontend, Node.js or Python (FastAPI) on the backend, PostgreSQL for data, and Tailwind CSS for styling: a stack chosen for being fast, well-documented, and easy for another team to pick up later.",
   },
 ];
 
@@ -267,6 +301,8 @@ export const techStack = [
   "React",
   "TypeScript",
   "Node.js",
+  "Python",
+  "FastAPI",
   "PostgreSQL",
   "Tailwind CSS",
   "Stripe",

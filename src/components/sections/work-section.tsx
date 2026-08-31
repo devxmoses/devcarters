@@ -12,8 +12,8 @@ export function WorkSection() {
         <div className="flex flex-col justify-between gap-8 sm:flex-row sm:items-end">
           <SectionHeading
             eyebrow="Selected work"
-            title="Concepts that show how we think"
-            description="A set of illustrative builds we designed to demonstrate range across products, not a client list. Every new engagement gets this same level of care."
+            title="Work that shows how we think"
+            description="A mix of live client work and illustrative concepts, built to show range across products. Every new engagement gets this same level of care."
           />
           <Link
             href="/work"

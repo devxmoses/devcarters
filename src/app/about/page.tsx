@@ -40,7 +40,7 @@ const principles = [
 
 const stackGroups = [
   { label: "Frontend", items: ["Next.js", "React", "TypeScript", "Tailwind CSS"] },
-  { label: "Backend", items: ["Node.js", "PostgreSQL", "REST & GraphQL APIs"] },
+  { label: "Backend", items: ["Node.js", "Python & FastAPI", "PostgreSQL", "REST & GraphQL APIs"] },
   { label: "Commerce", items: ["Stripe", "Custom checkout flows"] },
   { label: "Design & Ops", items: ["Figma", "Vercel", "CI/CD pipelines"] },
 ];

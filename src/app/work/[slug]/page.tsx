@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, Check } from "lucide-react";
@@ -6,7 +7,6 @@ import { BlobField } from "@/components/ui/blob-field";
 import { Reveal } from "@/components/ui/reveal";
 import { LinkButton } from "@/components/ui/button";
 import { CtaSection } from "@/components/sections/cta-section";
-import { cn } from "@/lib/utils";
 import { workItems } from "@/lib/data";
 
 export function generateStaticParams() {
@@ -55,13 +55,8 @@ export default async function WorkDetailPage({
           </Reveal>
 
           <Reveal delay={0.06}>
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <span className="font-mono text-xs uppercase tracking-[0.2em] text-primary-soft">
-                {item.category}
-              </span>
-              <span className="rounded-full bg-surface-2 px-2.5 py-1 text-[11px] font-medium text-ink-fg-subtle">
-                Concept project
-              </span>
+            <div className="mt-8 font-mono text-xs uppercase tracking-[0.2em] text-primary-soft">
+              {item.category}
             </div>
           </Reveal>
 
@@ -76,6 +71,33 @@ export default async function WorkDetailPage({
               {item.description}
             </p>
           </Reveal>
+
+          {item.liveUrl || (item.images && item.images.length > 1) ? (
+            <Reveal delay={0.17}>
+              <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
+                {item.liveUrl ? (
+                  <a
+                    href={item.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-sm font-medium text-primary-soft transition-colors hover:text-primary-2"
+                  >
+                    Visit the live site
+                    <ArrowUpRight className="size-4" />
+                  </a>
+                ) : null}
+                {item.images && item.images.length > 1 ? (
+                  <a
+                    href="#more-screens"
+                    className="inline-flex items-center gap-1.5 text-sm font-medium text-ink-fg-muted transition-colors hover:text-ink-fg"
+                  >
+                    See more screens
+                    <ArrowUpRight className="size-4 rotate-90" />
+                  </a>
+                ) : null}
+              </div>
+            </Reveal>
+          ) : null}
 
           <Reveal delay={0.18}>
             <div className="mt-9 grid max-w-xl grid-cols-2 gap-6 border-t border-border pt-6 sm:grid-cols-3">
@@ -105,23 +127,15 @@ export default async function WorkDetailPage({
 
         <div className="relative mx-auto max-w-6xl px-6 pb-16 sm:px-8">
           <Reveal delay={0.2}>
-            <div
-              className={cn(
-                "relative flex aspect-[21/9] flex-col justify-between overflow-hidden rounded-2xl bg-gradient-to-br p-8",
-                item.accent
-              )}
-            >
-              <div className="absolute inset-0 opacity-[0.15] [background-image:linear-gradient(to_right,white_1px,transparent_1px),linear-gradient(to_bottom,white_1px,transparent_1px)] [background-size:32px_32px]" />
-              <div className="relative flex items-center gap-2">
-                <span className="size-3 rounded-full bg-white/40" />
-                <span className="size-3 rounded-full bg-white/40" />
-                <span className="size-3 rounded-full bg-white/40" />
-              </div>
-              <div className="relative flex max-w-sm flex-col gap-3">
-                <div className="h-3 w-full rounded-full bg-white/30" />
-                <div className="h-3 w-4/5 rounded-full bg-white/20" />
-                <div className="h-3 w-3/5 rounded-full bg-white/15" />
-              </div>
+            <div className="relative aspect-[2/1] overflow-hidden rounded-2xl border border-border-strong bg-surface-2">
+              <Image
+                src={item.image}
+                alt={`${item.title} preview`}
+                fill
+                sizes="(min-width: 1152px) 1152px, 100vw"
+                priority
+                className="object-cover object-top"
+              />
             </div>
           </Reveal>
         </div>
@@ -165,6 +179,33 @@ export default async function WorkDetailPage({
           </div>
         </div>
       </section>
+
+      {item.images && item.images.length > 1 ? (
+        <section id="more-screens" className="scroll-mt-24 border-b border-border bg-ink-2 py-20 sm:py-28">
+          <div className="mx-auto max-w-6xl px-6 sm:px-8">
+            <Reveal>
+              <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-primary-soft">
+                More screens
+              </h2>
+            </Reveal>
+            <div className="mt-10 grid gap-6 sm:grid-cols-2">
+              {item.images.map((src, i) => (
+                <Reveal key={src} delay={Math.min(i * 0.04, 0.3)}>
+                  <div className="overflow-hidden rounded-xl border border-border-strong">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={src}
+                      alt={`${item.title} screen ${i + 1}`}
+                      className="block h-auto w-full"
+                      loading="lazy"
+                    />
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
 
       <section className="theme-light bg-ink py-20 sm:py-28">
         <div className="mx-auto max-w-6xl px-6 sm:px-8">

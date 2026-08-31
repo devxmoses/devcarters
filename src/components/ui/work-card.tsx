@@ -1,6 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { cn } from "@/lib/utils";
 import type { workItems } from "@/lib/data";
 
 type WorkItem = (typeof workItems)[number];
@@ -11,28 +11,14 @@ export function WorkCard({ item }: { item: WorkItem }) {
       href={`/work/${item.id}`}
       className="shadow-card group block overflow-hidden rounded-2xl bg-surface transition-shadow hover:shadow-[0_2px_4px_rgba(16,24,40,0.05),0_16px_36px_-14px_rgba(16,24,40,0.2)]"
     >
-      <div
-        className={cn(
-          "relative flex aspect-[16/10] flex-col justify-between overflow-hidden bg-gradient-to-br p-5",
-          item.accent
-        )}
-      >
-        <div className="absolute inset-0 opacity-[0.15] [background-image:linear-gradient(to_right,white_1px,transparent_1px),linear-gradient(to_bottom,white_1px,transparent_1px)] [background-size:24px_24px]" />
-
-        <div className="relative flex items-center gap-1.5">
-          <span className="size-2.5 rounded-full bg-white/40" />
-          <span className="size-2.5 rounded-full bg-white/40" />
-          <span className="size-2.5 rounded-full bg-white/40" />
-        </div>
-
-        <div className="relative flex flex-col gap-2">
-          <div className="h-2.5 w-3/5 rounded-full bg-white/30" />
-          <div className="h-2.5 w-2/5 rounded-full bg-white/20" />
-        </div>
-
-        <span className="absolute right-4 top-4 rounded-full bg-black/25 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-sm">
-          Concept
-        </span>
+      <div className="relative aspect-[2/1] overflow-hidden bg-surface-2">
+        <Image
+          src={item.image}
+          alt={`${item.title} preview`}
+          fill
+          sizes="(min-width: 1024px) 560px, 90vw"
+          className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
+        />
       </div>
 
       <div className="p-6">

@@ -77,16 +77,16 @@ export function StatementSection() {
           <Reveal delay={0.12}>
             <div className="mt-6 max-w-lg space-y-4 text-balance text-base leading-relaxed text-ink-fg-muted">
               <p>
-                Customers decide whether can rely on a business by how easy and hassle free it is to get what they want and the quality of what they receive.
+                Customers decide to trust and rely on your business by how easy and stress free it is to get what they want and the quality of what they receive.
                 If the only way to find out what you have is to find your store only when they pass your area, they would just leave you behind in this modern
-                era and go with whoever they can browse what they need at anytime, from anywhere they are, like the comfort of their home 
+                era and go with whoever they can check out what they need at anytime, from anywhere they are, like the comfort of their home, work place or leisure area.
               </p>
               <p>
-                A website puts you in that comparison: showing up when
+                A website puts you in that comparison, it shows up when
                 someone searches for what you do, letting them see your
-                work and reach you without a phone call, and giving them
+                work and reach out to you without a phone call. This gives them
                 a way to buy or make orders before they even leave the
-                house.
+                house or wherever they are.
               </p>
              
             </div>
