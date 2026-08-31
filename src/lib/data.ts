@@ -14,6 +14,7 @@ export const navLinks = [
   { label: "Works", href: "/work" },
   { label: "Services", href: "/services" },
   { label: "About", href: "/about" },
+  { label: "Partners", href: "/partners" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -347,6 +348,139 @@ export const faqs = [
     question: "What's your tech stack?",
     answer:
       "Next.js and React on the frontend, Node.js or Python (FastAPI) on the backend, PostgreSQL for data, and Tailwind CSS for styling: a stack chosen for being fast, well-documented, and easy for another team to pick up later.",
+  },
+];
+
+// Partnership Program content — everyone who refers a business that
+// becomes a paying client earns a commission. See src/app/partners.
+export const partnerSteps = [
+  {
+    index: "01",
+    title: "Send the intro",
+    description:
+      "Message us the business's name and contact, or loop us into a call or chat you're already on. It takes two minutes and nothing else is asked of you yet.",
+  },
+  {
+    index: "02",
+    title: "We run the whole project",
+    description:
+      "We scope, quote, and deliver directly with the client. You're not explaining code, negotiating price, or managing timelines, that part was never yours.",
+  },
+  {
+    index: "03",
+    title: "You get paid",
+    description:
+      "Once the client makes their first payment on a signed proposal, your commission goes out by bank transfer within five business days. No invoices, no chasing.",
+  },
+];
+
+export const partnerTiers = [
+  {
+    range: "Under ₦1,500,000",
+    commission: "10%",
+    note: "Marketing sites, landing pages, and smaller builds.",
+  },
+  {
+    range: "₦1,500,000 – ₦5,000,000",
+    commission: "12%",
+    note: "E-commerce stores, booking systems, most web applications.",
+  },
+  {
+    range: "₦5,000,000+",
+    commission: "15%",
+    note: "SaaS products, multi-role platforms, larger custom builds.",
+  },
+];
+
+// Icons for each entry are mapped by position in the section component
+// that renders this (see PartnerWhoSection), matching the pattern used
+// by WhySection with `differentiators`.
+export const partnerAudiences = [
+  {
+    label: "Freelancers & consultants",
+    description:
+      "You already talk to business owners about branding, marketing, or operations. This is one more thing worth mentioning.",
+  },
+  {
+    label: "Agency owners",
+    description:
+      "Work outside your team's scope, dev, e-commerce, custom builds, doesn't have to become a client you turn away.",
+  },
+  {
+    label: "Business coaches & mentors",
+    description:
+      "You're often the one telling a client they need to get online. Now that advice can pay you back.",
+  },
+  {
+    label: "Marketers & social managers",
+    description:
+      "You already know exactly which of your clients has a site that's holding their brand back.",
+  },
+  {
+    label: "Real estate & hospitality pros",
+    description:
+      "Property owners, landlords, and hotel operators you deal with regularly are exactly who we build for.",
+  },
+  {
+    label: "Anyone with a network",
+    description:
+      "You don't need to be in tech. If you know people running a business, you already qualify.",
+  },
+];
+
+export const partnerBenefits = [
+  {
+    title: "No ceiling on what you earn",
+    description:
+      "Commission scales with project size and stacks across every business you refer. There's no monthly cap and no limit on how many introductions you make.",
+  },
+  {
+    title: "Paid on retainers too",
+    description:
+      "Clients who stay on for ongoing support keep paying us, and we keep paying you 5% of every retainer payment for as long as they stay.",
+  },
+  {
+    title: "You stay hands-off",
+    description:
+      "We run the scoping calls, write the proposal, and deliver the project. Your part ends at the introduction.",
+  },
+  {
+    title: "A portfolio you can point to",
+    description:
+      "Real, live client work, not vague claims, so you're recommending something you can actually show the business owner.",
+  },
+];
+
+export const partnerFaqs = [
+  {
+    question: "How much can I actually earn?",
+    answer:
+      "It depends on project size and how many businesses you refer, there's no cap either way. One mid-sized project (₦1.5M–₦5M) pays a 12% commission: ₦180,000–₦600,000 from a single introduction.",
+  },
+  {
+    question: "When do I get paid?",
+    answer:
+      "Once the client makes their first payment on a signed proposal, your commission is sent by bank transfer within five business days.",
+  },
+  {
+    question: "Do I need to know anything about web development?",
+    answer:
+      "No. You're not scoping or building anything. If you can say \"they need a website\" or \"their site is outdated,\" that's enough to send them our way.",
+  },
+  {
+    question: "Is there a limit to how many businesses I can refer?",
+    answer:
+      "None. Refer one business or fifty. Every one that becomes a paying client earns you a commission.",
+  },
+  {
+    question: "What if the business doesn't move forward?",
+    answer:
+      "No introduction is wasted, but commission is only paid on projects that close and get their first payment. We'll always tell you honestly where things stand.",
+  },
+  {
+    question: "How do you make sure I get credit for my referral?",
+    answer:
+      "Every application asks who referred them, so have your contact mention your name, or send the introduction to us directly, and it's tied to you from the first conversation.",
   },
 ];
 

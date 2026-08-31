@@ -96,7 +96,7 @@ export function StatementSection() {
           <Reveal delay={0.12}>
             <div className="mt-6 max-w-lg space-y-4 text-balance text-base leading-relaxed text-ink-fg-muted">
               <p>
-                Customers trust and retain in your business by how easy and stress free it is to get what they want and the quality of what they receive.
+                Customers trust and stay in your business by how easy and stress free it is to get what they want and the quality of service they receive.
                 If the only way to find out what you have is to roam around your area to find your store or start waiting for you to reply them back on socials, they would just leave you behind in this modern
                 era and go with whatever they can check out anwyhere they are and at anytime.
               </p>

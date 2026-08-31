@@ -40,3 +40,32 @@ export const contactSchema = z.object({
 });
 
 export type ContactInput = z.infer<typeof contactSchema>;
+
+export const referralSources = [
+  "Freelancer / Consultant",
+  "Agency Owner",
+  "Business Coach / Mentor",
+  "Marketer / Social Media Manager",
+  "Real Estate / Hospitality Professional",
+  "Existing DevCarters Client",
+  "Something else",
+] as const;
+
+export const partnerSchema = z.object({
+  name: z.string().trim().min(2, "Enter your full name").max(100),
+  contact: z
+    .string()
+    .trim()
+    .min(5, "Enter an email or phone number we can reach you on")
+    .max(150),
+  referralSource: z.enum(referralSources),
+  message: z
+    .string()
+    .trim()
+    .min(20, "Tell us a little about your network or who you have in mind (20 characters min)")
+    .max(4000),
+  // Honeypot field — must stay empty. Bots tend to fill every input.
+  company_website: z.string().max(0).optional().or(z.literal("")),
+});
+
+export type PartnerInput = z.infer<typeof partnerSchema>;
