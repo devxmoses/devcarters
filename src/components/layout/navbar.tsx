@@ -35,7 +35,7 @@ export function Navbar() {
         "fixed inset-x-0 top-0 z-50 transition-colors duration-300",
         scrolled || open
           ? "border-b border-border bg-ink backdrop-blur-lg"
-          : "border-b border-transparent bg-transparent"
+          : "border-none bg-transparent"
       )}
     >
       <div className="mx-auto grid max-w-7xl grid-cols-[auto_1fr_auto] items-center gap-4 px-4 py-4 sm:px-6 lg:px-8 lg:py-5">
