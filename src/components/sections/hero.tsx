@@ -61,11 +61,10 @@ export function Hero() {
 
           <Reveal delay={0.16}>
             <p className="mt-7 max-w-lg text-balance text-lg leading-relaxed text-ink-fg-muted">
-              Your brand needs a website that earns trust in seconds, not
-              one that just exists online. DevCarters designs and builds
-              web applications, e-commerce platforms, and marketing sites
-              for businesses that need to move fast without breaking their
-              design.
+              Your business needs a place where customers can find you, see
+              what you offer, reach you and order from anwyere without needing to track down
+              your store first everytime. DevCarters designs and builds services for
+              businesses that need to move fast in this modern era
             </p>
           </Reveal>
 
