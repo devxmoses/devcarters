@@ -8,19 +8,28 @@ export function Hero() {
   return (
     <section className="relative overflow-hidden border-b border-border">
       <Image
-        src="/hero-bg.jpg"
+        src="/hero-bg3.png"
         alt=""
         fill
         priority
         sizes="100vw"
+        style={{ objectPosition: "50% 30%", transform: "scale(1.3) translateX(14%)" }}
         className="object-cover"
       />
+      {/* Mobile: text spans full width, so darken uniformly instead of a
+          side gradient (there's no clear "photo side" to spare). */}
       <div
-        className="pointer-events-none absolute inset-0"
+        className="pointer-events-none absolute inset-0 bg-ink/80 sm:hidden"
+        aria-hidden="true"
+      />
+      {/* Desktop: text lives on the left, so keep that side solid dark and
+          let the photo read clearly on the right. */}
+      <div
+        className="pointer-events-none absolute inset-0 hidden sm:block"
         aria-hidden="true"
         style={{
           background:
-            "linear-gradient(100deg, rgba(5,7,13,0.92) 0%, rgba(5,7,13,0.72) 40%, rgba(5,7,13,0.32) 75%, rgba(5,7,13,0.12) 100%)",
+            "linear-gradient(90deg, rgba(5,7,13,0.97) 0%, rgba(5,7,13,0.97) 46%, rgba(5,7,13,0.6) 58%, rgba(5,7,13,0.18) 78%, rgba(5,7,13,0.05) 100%)",
         }}
       />
       <div
