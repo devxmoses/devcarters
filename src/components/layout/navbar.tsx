@@ -40,7 +40,7 @@ export function Navbar() {
     >
       <div className="mx-auto grid max-w-7xl grid-cols-[auto_1fr_auto] items-center gap-4 px-4 py-4 sm:px-6 lg:px-8 lg:py-5">
         <Link href="/" className="shrink-0" aria-label="DevCarters home">
-          <Logo className="lg:gap-3" wordmarkClassName="lg:text-xl" />
+          <Logo className="lg:gap-3" />
         </Link>
 
         <div className="hidden justify-center md:flex">

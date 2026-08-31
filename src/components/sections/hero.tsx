@@ -54,16 +54,18 @@ export function Hero() {
 
           <Reveal delay={0.08}>
             <h1 className="mt-8 max-w-2xl text-balance font-display text-5xl font-semibold leading-[1.05] tracking-tight text-ink-fg sm:text-6xl">
-              Web products built to make your business look{" "}
+              Web services built to make your business look{" "}
               <span className="text-gradient">as capable as it is.</span>
             </h1>
           </Reveal>
 
           <Reveal delay={0.16}>
             <p className="mt-7 max-w-lg text-balance text-lg leading-relaxed text-ink-fg-muted">
-              DevCarters designs and builds web applications, e-commerce
-              platforms, and marketing sites for businesses that need to move
-              fast without breaking their design.
+              Your brand needs a website that earns trust in seconds, not
+              one that just exists online. DevCarters designs and builds
+              web applications, e-commerce platforms, and marketing sites
+              for businesses that need to move fast without breaking their
+              design.
             </p>
           </Reveal>
 

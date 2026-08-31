@@ -75,15 +75,20 @@ export function StatementSection() {
           <Reveal delay={0.12}>
             <div className="mt-6 max-w-lg space-y-4 text-balance text-base leading-relaxed text-ink-fg-muted">
               <p>
-                Most visitors decide whether to trust a business in the
-                first few seconds on its site, and a fast, clear,
-                well-designed one turns that snap judgment in your favor
-                before you&apos;ve said a word. That means showing up when
-                someone searches for what you do instead of losing the
-                moment to a competitor&apos;s better site. It means loading
-                in under two seconds instead of losing visitors before the
-                page finishes, and giving people an obvious path to
-                contact or buy instead of a maze they give up navigating.
+                Most customers decide whether to trust a business by how
+                easy and hassle-free it is to get what they need from it.
+                If they have to fight a slow page, a confusing layout, or
+                a broken checkout before they can even reach your product,
+                they leave and choose whoever made it easier. That snap
+                judgment happens in the first few seconds on your site,
+                before a visitor reads a single word of what you offer.
+              </p>
+              <p>
+                A fast, clear, well-designed site turns that judgment in
+                your favor: showing up when someone searches for what you
+                do, loading in under two seconds, and giving people an
+                obvious path to contact or buy instead of a maze they give
+                up navigating.
               </p>
               <p>
                 Whether you&apos;re launching your first site or replacing

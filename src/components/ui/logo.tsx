@@ -9,7 +9,7 @@ export function LogoMark({ className }: { className?: string }) {
       width={64}
       height={61}
       priority
-      className={cn("h-9 w-auto lg:h-10", className)}
+      className={cn("h-11 w-auto sm:h-12 lg:h-14", className)}
     />
   );
 }
@@ -26,7 +26,7 @@ export function Logo({
       <LogoMark />
       <span
         className={cn(
-          "font-display text-[1.05rem] font-semibold tracking-tight text-ink-fg",
+          "font-display text-xl font-semibold tracking-tight text-ink-fg sm:text-2xl lg:text-[1.7rem]",
           wordmarkClassName
         )}
       >
