@@ -142,7 +142,7 @@ export default async function WorkDetailPage({
         </div>
       </section>
 
-      <section className="border-b border-border py-20 sm:py-28">
+      <section className="theme-light border-b border-border bg-ink py-20 sm:py-28">
         <div className="mx-auto max-w-6xl px-6 sm:px-8">
           <Reveal>
             <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-primary-soft">
@@ -152,7 +152,7 @@ export default async function WorkDetailPage({
           <div className="mt-10 grid gap-6 sm:grid-cols-2">
             {item.approach.map((step, i) => (
               <Reveal key={step} delay={i * 0.05}>
-                <div className="flex gap-4 rounded-xl border border-border bg-surface/50 p-5">
+                <div className="shadow-card flex gap-4 rounded-xl bg-surface p-5">
                   <span className="font-display text-lg font-semibold text-ink-fg-subtle">
                     {String(i + 1).padStart(2, "0")}
                   </span>
@@ -182,7 +182,7 @@ export default async function WorkDetailPage({
         </div>
       </section>
 
-      <section className="border-b border-border py-16">
+      <section className="theme-light border-b border-border bg-ink py-16">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 sm:px-8">
           <Link
             href={`/work/${next.id}`}

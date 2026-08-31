@@ -4,7 +4,7 @@ import { process } from "@/lib/data";
 
 export function ProcessSection() {
   return (
-    <section className="theme-light border-b border-border bg-ink py-24 sm:py-32">
+    <section className="border-b border-border bg-ink-2 py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-6 sm:px-8">
         <SectionHeading
           eyebrow="How we work"
@@ -16,7 +16,7 @@ export function ProcessSection() {
           {process.map((step, i) => (
             <RevealItem key={step.index} className="relative">
               <div className="flex items-center gap-4">
-                <span className="font-display text-2xl font-semibold text-ink-fg-subtle">
+                <span className="bg-gradient-to-br from-primary-soft to-violet bg-clip-text font-display text-3xl font-semibold text-transparent">
                   {step.index}
                 </span>
                 <span

@@ -7,7 +7,7 @@ const icons = [MessageSquare, FileCheck, Unlock, ShieldCheck];
 
 export function WhySection() {
   return (
-    <section className="border-b border-border bg-ink-2 py-24 sm:py-32">
+    <section className="theme-light border-b border-border bg-ink py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-6 sm:px-8">
         <div className="grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
           <SectionHeading

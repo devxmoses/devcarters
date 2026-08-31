@@ -82,7 +82,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="border-b border-border bg-ink-2 py-20 sm:py-28">
+      <section className="theme-light border-b border-border bg-ink py-20 sm:py-28">
         <div className="mx-auto max-w-6xl px-6 sm:px-8">
           <SectionHeading
             eyebrow="How we operate"

@@ -12,8 +12,8 @@ export default function Home() {
       <Hero />
       <ServicesSection />
       <WorkSection />
-      <ProcessSection />
       <WhySection />
+      <ProcessSection />
       <FaqSection />
       <CtaSection />
     </>
