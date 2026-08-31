@@ -17,10 +17,10 @@ export const projectTypes = [
 ] as const;
 
 export const budgetRanges = [
-  "Under $3,000",
-  "$3,000 – $8,000",
-  "$8,000 – $20,000",
-  "$20,000+",
+  "Under ₦500,000",
+  "₦500,000 – ₦1,500,000",
+  "₦1,500,000 – ₦5,000,000",
+  "₦5,000,000+",
   "Not sure yet",
 ] as const;
 
