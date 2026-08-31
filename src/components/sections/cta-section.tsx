@@ -9,7 +9,7 @@ export function CtaSection() {
       <div className="relative mx-auto max-w-3xl px-6 text-center sm:px-8">
         <Reveal>
           <h2 className="text-balance font-display text-3xl font-semibold tracking-tight text-ink-fg sm:text-4xl lg:text-5xl">
-            Have a project that needs to work, not just launch?
+            Let&apos;s make your business impossible to overlook.
           </h2>
         </Reveal>
         <Reveal delay={0.08}>

@@ -20,7 +20,7 @@ export const services = [
     index: "01",
     title: "Websites & Web Apps",
     summary:
-      "From a fast marketing site to a full web application, one team handles the range, so you're not managing multiple vendors as your needs grow.",
+      "From a fast marketing site to a full web application built on Next.js and React, one team handles the range, so you're not managing multiple vendors as your needs grow.",
     points: [
       "Marketing sites & landing pages",
       "Next.js / React architecture",
@@ -33,7 +33,7 @@ export const services = [
     index: "02",
     title: "E-commerce",
     summary:
-      "Storefronts wired to real payment and inventory systems, not page builders you'll outgrow in a year.",
+      "Storefronts wired to Stripe for payments with a real product catalog and checkout flow, not page builders you'll outgrow in a year.",
     points: [
       "Stripe / payment integration",
       "Product catalogs & checkout flow",
@@ -46,7 +46,7 @@ export const services = [
     index: "03",
     title: "SaaS Products",
     summary:
-      "Multi-tenant products built to onboard, bill, and retain users from day one, not bolted on after launch.",
+      "Multi-tenant products with Stripe subscription billing and secure account architecture built in from day one, not bolted on after launch.",
     points: [
       "Subscription billing & plans (Stripe)",
       "Multi-tenant architecture & auth",
@@ -59,7 +59,7 @@ export const services = [
     index: "04",
     title: "Product Design",
     summary:
-      "Interface design grounded in how the product actually works, from wireframes through to a shippable design system.",
+      "Interface design grounded in how the product actually works, from UX flows and wireframes through to a shippable design system.",
     points: [
       "UX flows & wireframing",
       "Design systems & component libraries",
@@ -72,7 +72,7 @@ export const services = [
     index: "05",
     title: "SEO & Growth",
     summary:
-      "Technical SEO, performance, and conversion fundamentals that turn traffic into revenue, not just rankings for their own sake.",
+      "Technical SEO, structured data, and Core Web Vitals performance work that turn traffic into revenue, not just rankings for their own sake.",
     points: [
       "Technical SEO & structured data",
       "Core Web Vitals / performance tuning",
@@ -85,7 +85,7 @@ export const services = [
     index: "06",
     title: "Ongoing Support",
     summary:
-      "Retained engineering for teams who shipped with us and need the product to keep improving.",
+      "Retained engineering, from bug fixes and monitoring to new features, for teams who shipped with us and need the product to keep improving.",
     points: [
       "Bug fixes & monitoring",
       "Feature iteration",
@@ -126,67 +126,25 @@ export const process = [
 // not completed client engagements. Clearly labeled as "Concept" in the UI.
 export const workItems = [
   {
-    id: "north-ledger",
-    category: "Web Application",
-    title: "North Ledger",
-    description:
-      "A finance operations dashboard concept for tracking multi-account cash flow, designed for a small ops team replacing a spreadsheet workflow.",
-    stack: ["Next.js", "PostgreSQL", "Tailwind CSS"],
-    accent: "from-[#5170FF] to-[#8DA0FF]",
-    role: "Web application design & build",
-    timeline: "7 weeks, concept build",
-    problem:
-      "A small operations team was tracking cash flow across six bank accounts in a shared spreadsheet that broke every time two people edited it at once. Nobody had a single view of where money actually stood.",
-    approach: [
-      "Mapped the existing spreadsheet's logic first, so the new tool matched how the team already thought about the numbers instead of forcing a new mental model.",
-      "Designed a single dashboard view with per-account balances, a consolidated cash position, and a transaction log, replacing four separate spreadsheet tabs.",
-      "Built the data layer on PostgreSQL with a reconciliation flag on every transaction, so discrepancies surface immediately instead of at month-end.",
-      "Added role-based access so the finance lead can approve entries that a bookkeeper submits, mirroring the sign-off process they already used.",
-    ],
-    outcome:
-      "The concept demonstrates a workflow where closing the books moves from a days-long, error-prone spreadsheet exercise to a same-day review, the kind of internal tool a growing operations team eventually needs but rarely gets time to build properly.",
-  },
-  {
-    id: "harbor-goods",
+    id: "skin-rx",
     category: "E-commerce",
-    title: "Harbor Goods",
+    title: "Skin Rx",
     description:
-      "A direct-to-consumer storefront concept with custom product configuration, designed to replace a page builder that couldn't handle the catalog.",
+      "A skincare e-commerce concept built around routine-based product bundles and a quiz-driven, personalized shopping flow.",
     stack: ["Next.js", "Stripe", "Sanity"],
     accent: "from-[#8B6BFF] to-[#5170FF]",
     role: "E-commerce design & build",
     timeline: "6 weeks, concept build",
     problem:
-      "A direct-to-consumer brand had outgrown their page-builder storefront: every new product variant meant manually duplicating pages, and checkout couldn't handle configurable products at all.",
+      "A direct-to-consumer skincare brand's routine was scattered across generic product pages, with no guidance for customers who didn't know which combination of products actually suited their skin.",
     approach: [
-      "Modeled the product catalog in Sanity so variants, bundles, and configuration options are structured data instead of one-off pages.",
-      "Built a configurator flow where customers build a product through a few guided steps, with the price and preview updating live.",
-      "Wired checkout directly to Stripe, including saved payment methods and configuration data passed straight through to fulfillment.",
-      "Rebuilt the storefront on Next.js for server-rendered product pages, for a faster first load and clean indexing for search.",
+      "Built a short skin-type quiz that routes customers straight to a matched product bundle instead of a generic catalog grid.",
+      "Modeled routines and bundles as structured content, so a morning routine or acne routine sells as one product with its own price and page.",
+      "Wired checkout to Stripe with subscription support for repeat-purchase products customers reorder monthly.",
+      "Designed product pages around ingredients and usage, the two things skincare shoppers actually decide on.",
     ],
     outcome:
-      "The concept shows a storefront that can add a new product line by editing structured content, not rebuilding pages, with a checkout flow built for the actual product, not bent around a template's limitations.",
-  },
-  {
-    id: "fielder",
-    category: "Product Design + Build",
-    title: "Fielder",
-    description:
-      "Scheduling software concept for field service teams, from UX flows through to a working prototype for dispatchers and technicians.",
-    stack: ["React", "Node.js", "Figma"],
-    accent: "from-[#8DA0FF] to-[#8B6BFF]",
-    role: "Product design & prototype build",
-    timeline: "8 weeks, concept build",
-    problem:
-      "Field service dispatchers were assigning jobs over group texts and a whiteboard, with technicians finding out about schedule changes only when they called in.",
-    approach: [
-      "Ran the design phase around two roles with opposite needs: a dispatcher's day view for assigning and rearranging jobs, and a technician's simple mobile queue for what's next.",
-      "Wireframed and prototyped in Figma first, testing the drag-to-reassign flow before writing a line of application code.",
-      "Built the working prototype in React with a Node.js backend, focused on the assignment and status-update flows rather than every peripheral feature.",
-      "Designed status changes to sync in near real time, so a technician marking a job complete updates the dispatcher's board immediately.",
-    ],
-    outcome:
-      "The prototype demonstrates a scheduling flow that removes the group-text back-and-forth entirely: dispatchers assign from one board, technicians see their queue update live.",
+      "The concept shows a storefront that sells routines, not just individual products, guiding first-time visitors to the right bundle instead of leaving them to guess.",
   },
   {
     id: "atlas-clinic",
@@ -209,13 +167,55 @@ export const workItems = [
     outcome:
       "The concept shows a structure where each location page is built to rank and convert on its own, with the booking action never more than one click away.",
   },
+  {
+    id: "byt-trading",
+    category: "Marketing Site",
+    title: "BYT Trading",
+    description:
+      "A business site concept for a trading and import-export company, built to read as established and make direct inquiry easy.",
+    stack: ["Next.js", "CMS", "SEO"],
+    accent: "from-[#5170FF] to-[#8DA0FF]",
+    role: "Marketing site design & build",
+    timeline: "3 weeks, concept build",
+    problem:
+      "A trading company's only online presence was a single static page with a phone number, giving prospective partners no way to see what they trade, where they operate, or why they should be trusted with a shipment.",
+    approach: [
+      "Structured the site around what a prospective buyer or partner actually needs first: product categories, regions served, and how to start an inquiry.",
+      "Built a categorized catalog of trade goods with clear specifications instead of a single long page.",
+      "Added a direct inquiry flow that routes by product category, so a request reaches the right contact immediately.",
+      "Rebuilt on Next.js with fast, indexable pages so the company shows up when buyers search for what they trade.",
+    ],
+    outcome:
+      "The concept shows a business site that reads as an established trading operation, with clear categories and a direct inquiry path instead of a single page and a phone number.",
+  },
+  {
+    id: "fielder",
+    category: "Product Design + Build",
+    title: "Fielder",
+    description:
+      "Scheduling software concept for field service teams, from UX flows through to a working prototype for dispatchers and technicians.",
+    stack: ["React", "Node.js", "Figma"],
+    accent: "from-[#8DA0FF] to-[#8B6BFF]",
+    role: "Product design & prototype build",
+    timeline: "8 weeks, concept build",
+    problem:
+      "Field service dispatchers were assigning jobs over group texts and a whiteboard, with technicians finding out about schedule changes only when they called in.",
+    approach: [
+      "Ran the design phase around two roles with opposite needs: a dispatcher's day view for assigning and rearranging jobs, and a technician's simple mobile queue for what's next.",
+      "Wireframed and prototyped in Figma first, testing the drag-to-reassign flow before writing a line of application code.",
+      "Built the working prototype in React with a Node.js backend, focused on the assignment and status-update flows rather than every peripheral feature.",
+      "Designed status changes to sync in near real time, so a technician marking a job complete updates the dispatcher's board immediately.",
+    ],
+    outcome:
+      "The prototype demonstrates a scheduling flow that removes the group-text back-and-forth entirely: dispatchers assign from one board, technicians see their queue update live.",
+  },
 ];
 
 export const differentiators = [
   {
     title: "You talk to the person building it",
     description:
-      "No account managers relaying messages. You work directly with the developer or designer on your project, from kickoff to launch.",
+      "You work directly with the developer or designer on your project, from kickoff to launch, not an account manager relaying messages in between.",
   },
   {
     title: "Fixed scope, fixed price",
@@ -223,9 +223,9 @@ export const differentiators = [
       "You get a written scope and a number before work starts, not an hourly clock that runs longer than expected.",
   },
   {
-    title: "Code you actually own",
+    title: "We recommend what you actually need",
     description:
-      "Standard, documented Next.js and React, with no proprietary platform lock-in. You can hand it to another team at any time.",
+      "No upsold features or trend-chasing tech you'll never use. We scope for what will actually grow your business, and say so plainly if something isn't worth building yet.",
   },
   {
     title: "Built to be maintained",

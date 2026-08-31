@@ -5,6 +5,7 @@ import { ProcessSection } from "@/components/sections/process-section";
 import { WorkSection } from "@/components/sections/work-section";
 import { WhySection } from "@/components/sections/why-section";
 import { FaqSection } from "@/components/sections/faq-section";
+import { GetStartedSection } from "@/components/sections/get-started-section";
 import { CtaSection } from "@/components/sections/cta-section";
 
 export default function Home() {
@@ -17,6 +18,7 @@ export default function Home() {
       <ProcessSection />
       <WhySection />
       <FaqSection />
+      <GetStartedSection />
       <CtaSection />
     </>
   );

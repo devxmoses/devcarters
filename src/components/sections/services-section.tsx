@@ -6,7 +6,6 @@ import {
   PenTool,
   TrendingUp,
   Wrench,
-  Check,
   ArrowUpRight,
 } from "lucide-react";
 import { SectionHeading } from "@/components/ui/section-heading";
@@ -30,7 +29,7 @@ export function ServicesSection() {
         <div className="flex flex-col justify-between gap-8 sm:flex-row sm:items-end">
           <SectionHeading
             eyebrow="What we do"
-            title="Six services, one accountable team"
+            title="Every service, one accountable team"
             description="Every engagement is scoped, designed, and built by people who write the code, not routed through layers of account management."
           />
           <Link
@@ -60,17 +59,6 @@ export function ServicesSection() {
                   <p className="mt-3 text-sm leading-relaxed text-ink-fg-muted">
                     {service.summary}
                   </p>
-                  <ul className="mt-5 flex flex-col gap-2 border-t border-border pt-5">
-                    {service.points.slice(0, 2).map((point) => (
-                      <li
-                        key={point}
-                        className="flex items-center gap-2 text-xs text-ink-fg-subtle"
-                      >
-                        <Check className="size-3.5 shrink-0 text-primary-soft" strokeWidth={2} />
-                        {point}
-                      </li>
-                    ))}
-                  </ul>
                 </SpotlightCard>
               </RevealItem>
             );

@@ -1,9 +1,9 @@
-import { MessageSquare, FileCheck, Unlock, ShieldCheck } from "lucide-react";
+import { MessageSquare, FileCheck, Compass, ShieldCheck } from "lucide-react";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { RevealGroup, RevealItem } from "@/components/ui/reveal";
 import { differentiators } from "@/lib/data";
 
-const icons = [MessageSquare, FileCheck, Unlock, ShieldCheck];
+const icons = [MessageSquare, FileCheck, Compass, ShieldCheck];
 
 export function WhySection() {
   return (
