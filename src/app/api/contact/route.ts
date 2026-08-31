@@ -54,22 +54,23 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ ok: true });
   }
 
-  const { name, email, company, projectType, budget, message } = parsed.data;
+  const { name, projectType, budget, message } = parsed.data;
   const resendApiKey = process.env.RESEND_API_KEY;
   const notifyEmail = process.env.CONTACT_EMAIL ?? siteConfig.email;
 
+  // No email address is collected on this form (WhatsApp is the primary
+  // channel), so this is a one-way notification: there's nothing to set
+  // replyTo to. If the visitor wants a reply, they need to have left
+  // contact info in the message itself.
   if (resendApiKey) {
     try {
       const resend = new Resend(resendApiKey);
       await resend.emails.send({
         from: process.env.CONTACT_FROM_EMAIL ?? "DevCarters <onboarding@resend.dev>",
         to: notifyEmail,
-        replyTo: email,
         subject: `New inquiry: ${projectType} (${name})`,
         text: [
           `Name: ${name}`,
-          `Email: ${email}`,
-          `Company: ${company || "N/A"}`,
           `Project type: ${projectType}`,
           `Budget: ${budget}`,
           "",
@@ -88,8 +89,6 @@ export async function POST(request: NextRequest) {
     // during local development or before RESEND_API_KEY is set.
     console.info("[contact] New submission (no RESEND_API_KEY set):", {
       name,
-      email,
-      company,
       projectType,
       budget,
       message,

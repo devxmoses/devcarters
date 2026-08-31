@@ -1,9 +1,12 @@
-const WHATSAPP_NUMBER = "2348155067331";
+import { buildWhatsAppLink } from "@/lib/whatsapp";
+
+const DEFAULT_MESSAGE =
+  "Hi DevCarters, I'd like to talk about a project.";
 
 export function WhatsAppButton() {
   return (
     <a
-      href={`https://wa.me/${WHATSAPP_NUMBER}`}
+      href={buildWhatsAppLink(DEFAULT_MESSAGE)}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat on WhatsApp"

@@ -3,9 +3,10 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { CheckCircle2, Loader2, TriangleAlert } from "lucide-react";
+import { CheckCircle2, Loader2, MessageCircle, Mail, TriangleAlert } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { buildWhatsAppLink } from "@/lib/whatsapp";
 import {
   budgetRanges,
   contactSchema,
@@ -40,8 +41,20 @@ function Field({
   );
 }
 
+function buildWhatsAppMessage(values: ContactInput) {
+  return [
+    `New project inquiry from ${values.name}`,
+    `Project type: ${values.projectType}`,
+    `Budget: ${values.budget}`,
+    "",
+    values.message,
+  ].join("\n");
+}
+
 export function ContactForm() {
   const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
+  const [sentVia, setSentVia] = useState<"whatsapp" | "email" | null>(null);
+  const [emailPending, setEmailPending] = useState(false);
   const {
     register,
     handleSubmit,
@@ -51,8 +64,6 @@ export function ContactForm() {
     resolver: zodResolver(contactSchema),
     defaultValues: {
       name: "",
-      email: "",
-      company: "",
       projectType: projectTypes[0],
       budget: budgetRanges[0],
       message: "",
@@ -60,8 +71,18 @@ export function ContactForm() {
     },
   });
 
-  async function onSubmit(values: ContactInput) {
+  const onWhatsApp = handleSubmit((values) => {
     setStatus("idle");
+    const url = buildWhatsAppLink(buildWhatsAppMessage(values));
+    window.open(url, "_blank", "noopener,noreferrer");
+    setSentVia("whatsapp");
+    setStatus("success");
+    reset();
+  });
+
+  const onEmailFallback = handleSubmit(async (values) => {
+    setStatus("idle");
+    setEmailPending(true);
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
@@ -69,12 +90,15 @@ export function ContactForm() {
         body: JSON.stringify(values),
       });
       if (!res.ok) throw new Error("Request failed");
+      setSentVia("email");
       setStatus("success");
       reset();
     } catch {
       setStatus("error");
+    } finally {
+      setEmailPending(false);
     }
-  }
+  });
 
   if (status === "success") {
     return (
@@ -84,8 +108,9 @@ export function ContactForm() {
           Message sent
         </h3>
         <p className="text-sm leading-relaxed text-ink-fg-muted">
-          Thanks for reaching out. We reply to every inquiry within one
-          business day, so check your inbox soon.
+          {sentVia === "whatsapp"
+            ? "Send the message in the WhatsApp tab that just opened and we'll reply there."
+            : "Thanks for reaching out. We reply to every inquiry within one business day."}
         </p>
         <Button variant="outline" onClick={() => setStatus("idle")} className="mt-2">
           Send another message
@@ -95,33 +120,13 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="space-y-6" noValidate>
-      <div className="grid gap-6 sm:grid-cols-2">
-        <Field label="Full name" htmlFor="name" error={errors.name?.message}>
-          <input
-            id="name"
-            className={inputClasses}
-            placeholder="Jordan Blake"
-            {...register("name")}
-          />
-        </Field>
-        <Field label="Email" htmlFor="email" error={errors.email?.message}>
-          <input
-            id="email"
-            type="email"
-            className={inputClasses}
-            placeholder="jordan@company.com"
-            {...register("email")}
-          />
-        </Field>
-      </div>
-
-      <Field label="Company (optional)" htmlFor="company" error={errors.company?.message}>
+    <form onSubmit={(e) => e.preventDefault()} className="space-y-6" noValidate>
+      <Field label="Full name" htmlFor="name" error={errors.name?.message}>
         <input
-          id="company"
+          id="name"
           className={inputClasses}
-          placeholder="Company or project name"
-          {...register("company")}
+          placeholder="Jordan Blake"
+          {...register("name")}
         />
       </Field>
 
@@ -170,21 +175,30 @@ export function ContactForm() {
       {status === "error" ? (
         <div className="flex items-start gap-2.5 rounded-xl border border-red-500/25 bg-red-500/10 px-4 py-3 text-sm text-red-300">
           <TriangleAlert className="mt-0.5 size-4 shrink-0" />
-          Something went wrong sending your message. Please try again, or
-          email us directly.
+          Something went wrong sending your message. Please try again.
         </div>
       ) : null}
 
-      <Button type="submit" disabled={isSubmitting} className="w-full sm:w-auto">
-        {isSubmitting ? (
-          <>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+        <Button type="button" onClick={onWhatsApp} disabled={isSubmitting} className="sm:w-auto">
+          <MessageCircle className="size-4" />
+          Send via WhatsApp
+        </Button>
+        <Button
+          type="button"
+          variant="ghost"
+          onClick={onEmailFallback}
+          disabled={emailPending}
+          className="sm:w-auto"
+        >
+          {emailPending ? (
             <Loader2 className="size-4 animate-spin" />
-            Sending
-          </>
-        ) : (
-          "Send message"
-        )}
-      </Button>
+          ) : (
+            <Mail className="size-4" />
+          )}
+          Don&apos;t have WhatsApp? Email us instead
+        </Button>
+      </div>
     </form>
   );
 }

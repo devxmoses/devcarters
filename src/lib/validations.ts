@@ -1,10 +1,18 @@
 import { z } from "zod";
 
 export const projectTypes = [
+  "Business Website",
+  "E-commerce Store",
+  "Marketing / Landing Page",
   "Web Application",
-  "Marketing Site",
-  "E-commerce",
-  "Product Design",
+  "SaaS Product",
+  "Booking / Scheduling System",
+  "Restaurant / Food Ordering",
+  "Real Estate Platform",
+  "Healthcare / Clinic Website",
+  "Education / Course Platform",
+  "Portfolio / Personal Site",
+  "Nonprofit / Community Site",
   "Something else",
 ] as const;
 
@@ -18,8 +26,6 @@ export const budgetRanges = [
 
 export const contactSchema = z.object({
   name: z.string().trim().min(2, "Enter your full name").max(100),
-  email: z.string().trim().email("Enter a valid email address").max(200),
-  company: z.string().trim().max(150).optional().or(z.literal("")),
   projectType: z.enum(projectTypes),
   budget: z.enum(budgetRanges),
   message: z

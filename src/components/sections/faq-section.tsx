@@ -15,7 +15,7 @@ export function FaqSection() {
         <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
           <SectionHeading
             eyebrow="Questions"
-            title="Frequently asked"
+            title="Frequently asked questions"
             description="Anything else, send it directly. Every question gets answered by someone who'd actually work on your project."
           />
 
@@ -30,8 +30,13 @@ export function FaqSection() {
                     className="flex w-full items-center justify-between gap-6 py-6 text-left"
                     aria-expanded={isOpen}
                   >
-                    <span className="font-display text-base font-medium text-ink-fg sm:text-lg">
-                      {faq.question}
+                    <span className="flex items-baseline gap-4">
+                      <span className="bg-gradient-to-br from-primary-soft to-violet bg-clip-text font-display text-base font-semibold text-transparent sm:text-lg">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <span className="font-display text-base font-medium text-ink-fg sm:text-lg">
+                        {faq.question}
+                      </span>
                     </span>
                     <Plus
                       className={cn(
