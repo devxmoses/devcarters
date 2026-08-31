@@ -9,7 +9,7 @@ export function LogoMark({ className }: { className?: string }) {
       width={64}
       height={61}
       priority
-      className={cn("h-9 w-auto", className)}
+      className={cn("h-9 w-auto lg:h-10", className)}
     />
   );
 }

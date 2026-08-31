@@ -22,7 +22,7 @@ const principles = [
     icon: ScrollText,
     title: "Scope before code",
     description:
-      "Every project starts with a written scope and timeline both sides sign off on — so there's no ambiguity about what's being built.",
+      "Every project starts with a written scope and timeline both sides sign off on, so there's no ambiguity about what's being built.",
   },
   {
     icon: GitBranch,
@@ -59,7 +59,7 @@ export default function AboutPage() {
           <Reveal>
             <p className="text-balance font-display text-2xl font-medium leading-snug tracking-tight text-ink-fg sm:text-3xl">
               We build the same way we&apos;d want it built if it were our
-              own product — properly architected, honestly scoped, and
+              own product: properly architected, honestly scoped, and
               handed over in a state someone else could maintain.
             </p>
           </Reveal>
@@ -73,7 +73,7 @@ export default function AboutPage() {
               </p>
               <p>
                 We work with service businesses, retailers, healthcare
-                practices, and small teams — anyone who needs a website or
+                practices, and small teams: anyone who needs a website or
                 application to actually run part of their business, not just
                 exist.
               </p>

@@ -8,7 +8,7 @@ import { siteConfig } from "@/lib/data";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Tell DevCarters about your project — web application, e-commerce, or marketing site — and get a response within one business day.",
+    "Tell DevCarters about your project (web application, e-commerce, or marketing site) and get a response within one business day.",
 };
 
 const infoItems = [
@@ -36,7 +36,7 @@ export default function ContactPage() {
       <PageHeader
         eyebrow="Contact"
         title="Tell us what you're building"
-        description="Share a few details about the project and we'll come back with real questions — not a form-letter reply."
+        description="Share a few details about the project and we'll come back with real questions, not a form-letter reply."
       />
 
       <section className="theme-light bg-ink py-16 sm:py-20">

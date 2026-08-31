@@ -8,7 +8,7 @@ import { services } from "@/lib/data";
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Web applications, marketing sites, e-commerce, product design, ongoing support, and technical consulting — built by DevCarters.",
+    "Websites, web apps, e-commerce, SaaS products, and product design built by DevCarters.",
 };
 
 export default function ServicesPage() {
@@ -16,8 +16,8 @@ export default function ServicesPage() {
     <>
       <PageHeader
         eyebrow="Services"
-        title="Five ways to work with us"
-        description="Each service can stand alone or combine into a full build — from first wireframe to a product your team maintains for years."
+        title="Six ways to work with us"
+        description="Each service can stand alone or combine into a full build, from first wireframe to a product your team maintains for years."
       />
 
       <section className="theme-light bg-ink py-4 sm:py-8">

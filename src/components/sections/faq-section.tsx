@@ -16,7 +16,7 @@ export function FaqSection() {
           <SectionHeading
             eyebrow="Questions"
             title="Frequently asked"
-            description="Anything else, send it directly — every question gets answered by someone who'd actually work on your project."
+            description="Anything else, send it directly. Every question gets answered by someone who'd actually work on your project."
           />
 
           <div className="divide-y divide-border border-t border-border">

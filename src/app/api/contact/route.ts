@@ -65,11 +65,11 @@ export async function POST(request: NextRequest) {
         from: process.env.CONTACT_FROM_EMAIL ?? "DevCarters <onboarding@resend.dev>",
         to: notifyEmail,
         replyTo: email,
-        subject: `New inquiry — ${projectType} (${name})`,
+        subject: `New inquiry: ${projectType} (${name})`,
         text: [
           `Name: ${name}`,
           `Email: ${email}`,
-          `Company: ${company || "—"}`,
+          `Company: ${company || "N/A"}`,
           `Project type: ${projectType}`,
           `Budget: ${budget}`,
           "",

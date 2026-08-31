@@ -9,7 +9,7 @@ export function ProcessSection() {
         <SectionHeading
           eyebrow="How we work"
           title="A process built around visibility"
-          description="No black box between kickoff and delivery — you see design and progress at every stage, not just the finished build."
+          description="No black box between kickoff and delivery. You see design and progress at every stage, not just the finished build."
         />
 
         <RevealGroup className="mt-16 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">

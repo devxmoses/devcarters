@@ -2,9 +2,11 @@ import Link from "next/link";
 import {
   Globe,
   ShoppingBag,
+  Layers,
   PenTool,
   TrendingUp,
   Wrench,
+  Check,
   ArrowUpRight,
 } from "lucide-react";
 import { SectionHeading } from "@/components/ui/section-heading";
@@ -15,6 +17,7 @@ import { services } from "@/lib/data";
 const icons: Record<string, typeof Globe> = {
   "web-development": Globe,
   ecommerce: ShoppingBag,
+  saas: Layers,
   "product-design": PenTool,
   "seo-growth": TrendingUp,
   maintenance: Wrench,
@@ -22,16 +25,13 @@ const icons: Record<string, typeof Globe> = {
 
 export function ServicesSection() {
   return (
-    <section
-      id="services"
-      className="theme-light border-b border-border bg-ink py-24 sm:py-32"
-    >
+    <section id="services" className="border-b border-border bg-ink py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-6 sm:px-8">
         <div className="flex flex-col justify-between gap-8 sm:flex-row sm:items-end">
           <SectionHeading
             eyebrow="What we do"
-            title="Five services, one accountable team"
-            description="Every engagement is scoped, designed, and built by people who write the code — not routed through layers of account management."
+            title="Six services, one accountable team"
+            description="Every engagement is scoped, designed, and built by people who write the code, not routed through layers of account management."
           />
           <Link
             href="/services"
@@ -47,10 +47,10 @@ export function ServicesSection() {
             const Icon = icons[service.id];
             return (
               <RevealItem key={service.id}>
-                <SpotlightCard className="h-full p-7">
+                <SpotlightCard className="flex h-full flex-col p-7 transition-transform duration-300 hover:-translate-y-1">
                   <div className="flex items-start justify-between">
                     <Icon className="size-6 text-primary-soft" strokeWidth={1.75} />
-                    <span className="font-mono text-xs text-ink-fg-subtle">
+                    <span className="bg-gradient-to-br from-primary-soft to-violet bg-clip-text font-display text-2xl font-semibold text-transparent">
                       {service.index}
                     </span>
                   </div>
@@ -60,6 +60,17 @@ export function ServicesSection() {
                   <p className="mt-3 text-sm leading-relaxed text-ink-fg-muted">
                     {service.summary}
                   </p>
+                  <ul className="mt-5 flex flex-col gap-2 border-t border-border pt-5">
+                    {service.points.slice(0, 2).map((point) => (
+                      <li
+                        key={point}
+                        className="flex items-center gap-2 text-xs text-ink-fg-subtle"
+                      >
+                        <Check className="size-3.5 shrink-0 text-primary-soft" strokeWidth={2} />
+                        {point}
+                      </li>
+                    ))}
+                  </ul>
                 </SpotlightCard>
               </RevealItem>
             );

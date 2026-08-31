@@ -13,7 +13,7 @@ export function WorkSection() {
           <SectionHeading
             eyebrow="Selected work"
             title="Concepts that show how we think"
-            description="A set of illustrative builds we designed to demonstrate range across products, not a client list — every new engagement gets this same level of care."
+            description="A set of illustrative builds we designed to demonstrate range across products, not a client list. Every new engagement gets this same level of care."
           />
           <Link
             href="/work"

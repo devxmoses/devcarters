@@ -85,7 +85,7 @@ export function ContactForm() {
         </h3>
         <p className="text-sm leading-relaxed text-ink-fg-muted">
           Thanks for reaching out. We reply to every inquiry within one
-          business day — check your inbox soon.
+          business day, so check your inbox soon.
         </p>
         <Button variant="outline" onClick={() => setStatus("idle")} className="mt-2">
           Send another message

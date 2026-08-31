@@ -1,30 +1,10 @@
-import { Search, TrendingUp, Zap, MousePointerClick } from "lucide-react";
-import { BlobField } from "@/components/ui/blob-field";
+import { TrendingUp } from "lucide-react";
 import { LinkButton } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
 
-const points = [
-  {
-    icon: Search,
-    text: "Show up when someone searches for what you do, instead of losing that moment to whichever competitor built a better site.",
-  },
-  {
-    icon: Zap,
-    text: "A site that loads in under two seconds instead of losing visitors before it finishes loading.",
-  },
-  {
-    icon: MousePointerClick,
-    text: "A clear path to \"contact\" or \"buy\" instead of a visitor hunting for it and giving up.",
-  },
-  {
-    icon: TrendingUp,
-    text: "Design that reads as established and trustworthy, not like a weekend template.",
-  },
-];
-
 function DeliveryVisual() {
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-border-strong bg-surface shadow-[0_30px_80px_-20px_rgba(5,7,13,0.6)]">
+    <div className="shadow-card relative overflow-hidden rounded-2xl bg-surface">
       <div className="flex items-center gap-2 border-b border-border px-4 py-3">
         <span className="size-2.5 rounded-full bg-ink-fg-subtle/30" />
         <span className="size-2.5 rounded-full bg-ink-fg-subtle/30" />
@@ -79,8 +59,7 @@ function DeliveryVisual() {
 
 export function StatementSection() {
   return (
-    <section className="relative overflow-hidden border-b border-border bg-noise py-24 sm:py-32">
-      <BlobField className="opacity-50" />
+    <section className="theme-light border-b border-border bg-ink py-24 sm:py-32">
       <div className="relative mx-auto grid max-w-6xl items-center gap-16 px-6 sm:px-8 lg:grid-cols-[1fr_0.9fr] lg:gap-14">
         <div>
           <Reveal>
@@ -94,31 +73,25 @@ export function StatementSection() {
             </p>
           </Reveal>
           <Reveal delay={0.12}>
-            <p className="mt-6 max-w-lg text-balance text-base leading-relaxed text-ink-fg-muted">
-              Most visitors decide whether to trust a business in the
-              first few seconds on its site — and a fast, clear,
-              well-designed one turns that snap judgment in your favor
-              before you&apos;ve said a word. Whether you&apos;re launching
-              your first site or replacing one that&apos;s underselling
-              you, we build the version that actually earns the click,
-              the call, or the sale.
-            </p>
-          </Reveal>
-
-          <Reveal delay={0.18}>
-            <ul className="mt-8 flex flex-col gap-4">
-              {points.map((point) => (
-                <li key={point.text} className="flex items-start gap-3">
-                  <point.icon
-                    className="mt-0.5 size-4 shrink-0 text-primary-soft"
-                    strokeWidth={2}
-                  />
-                  <span className="text-sm leading-relaxed text-ink-fg-muted">
-                    {point.text}
-                  </span>
-                </li>
-              ))}
-            </ul>
+            <div className="mt-6 max-w-lg space-y-4 text-balance text-base leading-relaxed text-ink-fg-muted">
+              <p>
+                Most visitors decide whether to trust a business in the
+                first few seconds on its site, and a fast, clear,
+                well-designed one turns that snap judgment in your favor
+                before you&apos;ve said a word. That means showing up when
+                someone searches for what you do instead of losing the
+                moment to a competitor&apos;s better site. It means loading
+                in under two seconds instead of losing visitors before the
+                page finishes, and giving people an obvious path to
+                contact or buy instead of a maze they give up navigating.
+              </p>
+              <p>
+                Whether you&apos;re launching your first site or replacing
+                one that&apos;s underselling you, we build the version
+                that looks like the established business you actually
+                are, and earns the click, the call, or the sale.
+              </p>
+            </div>
           </Reveal>
 
           <Reveal delay={0.24}>

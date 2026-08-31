@@ -34,18 +34,18 @@ export function Navbar() {
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-colors duration-300",
         scrolled || open
-          ? "border-b border-border bg-ink/90 backdrop-blur-lg"
+          ? "border-b border-border bg-ink backdrop-blur-lg"
           : "border-b border-transparent bg-transparent"
       )}
     >
       <div className="mx-auto grid max-w-7xl grid-cols-[auto_1fr_auto] items-center gap-4 px-4 py-4 sm:px-6 lg:px-8 lg:py-5">
         <Link href="/" className="shrink-0" aria-label="DevCarters home">
-          <Logo />
+          <Logo className="lg:gap-3" wordmarkClassName="lg:text-xl" />
         </Link>
 
         <div className="hidden justify-center md:flex">
           <nav
-            className="flex items-center gap-8 rounded-full border border-white/10 bg-ink/40 px-6 py-2.5 backdrop-blur-xl"
+            className="flex items-center gap-8 rounded-full border border-white/10 bg-ink/40 px-6 py-2.5 backdrop-blur-xl lg:gap-9 lg:px-7"
             aria-label="Primary"
           >
             {navLinks.map((link) => {
@@ -55,7 +55,7 @@ export function Navbar() {
                   key={link.href}
                   href={link.href}
                   className={cn(
-                    "text-sm font-medium text-ink-fg-muted transition-colors hover:text-ink-fg",
+                    "text-sm font-medium text-ink-fg-muted transition-colors hover:text-ink-fg lg:text-base",
                     active && "text-ink-fg"
                   )}
                 >
@@ -67,7 +67,11 @@ export function Navbar() {
         </div>
 
         <div className="flex items-center justify-end gap-2">
-          <LinkButton href="/contact" withArrow className="hidden md:inline-flex">
+          <LinkButton
+            href="/contact"
+            withArrow
+            className="hidden md:inline-flex lg:px-7 lg:py-3.5 lg:text-base"
+          >
             Start a project
           </LinkButton>
 

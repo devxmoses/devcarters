@@ -15,7 +15,7 @@ export default function WorkPage() {
       <PageHeader
         eyebrow="Work"
         title="A look at how we build"
-        description="These are concept projects, built to show range and process rather than a client roster. Every new engagement gets built with this same care — start yours and it could be featured here next."
+        description="These are concept projects, built to show range and process rather than a client roster. Every new engagement gets built with this same care, so start yours and it could be featured here next."
       />
 
       <section className="theme-light bg-ink py-16 sm:py-20">
