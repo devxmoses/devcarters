@@ -14,8 +14,7 @@ export function Hero() {
           fill
           priority
           sizes="100vw"
-          style={{ objectPosition: "95% center" }}
-          className="object-contain"
+          className="object-cover object-[62%_10%] sm:object-contain sm:[object-position:95%_center]"
         />
         {/* Mobile: text spans full width, so darken uniformly instead of a
             side gradient (there's no clear "photo side" to spare). */}
@@ -41,7 +40,7 @@ export function Hero() {
           }}
         />
 
-        <div className="relative mx-auto flex min-h-[85vh] max-w-6xl flex-col justify-center px-6 pt-32 pb-24 sm:px-8 sm:pt-36">
+        <div className="relative mx-auto flex min-h-[70vh] max-w-6xl flex-col justify-center px-6 pt-32 pb-24 sm:min-h-[85vh] sm:px-8 sm:pt-36">
           <Reveal>
             <div className="hidden iline-flex w-fit items-center gap-2 rounded-full border border-border-strong bg-surface/60 px-3.5 py-1.5 text-xs font-medium text-ink-fg-muted backdrop-blur">
               <span className="relative flex size-1.5">
@@ -61,7 +60,7 @@ export function Hero() {
 
           <Reveal delay={0.16}>
             <p className="mt-7 max-w-lg text-balance text-lg leading-relaxed text-ink-fg-muted">
-              Your business needs a place where customers can find you, and patronize from anywhere. We design and build services for
+              Your business needs a place where customers can find you easily, and patronize from anywhere. We design and build services for
               businesses that need to move fast in this modern era
             </p>
           </Reveal>

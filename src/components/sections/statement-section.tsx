@@ -97,8 +97,8 @@ export function StatementSection() {
             <div className="mt-6 max-w-lg space-y-4 text-balance text-base leading-relaxed text-ink-fg-muted">
               <p>
                 Customers trust and stay in your business by how easy and stress free it is to get what they want and the quality of service they receive.
-                If the only way to find out what you have is to roam around your area to find your store or start waiting for you to reply them back on social media, they would just leave you behind in this modern
-                era and go with whatever they can check out anwyhere they are and at anytime.
+                If the only way to walk or drive around to find your store or start waiting for you to reply back on social media, they would just leave you behind in this modern
+                era and go with what they can check out from anwyhere they are and at anytime.
               </p>
               <p>
                 A website puts you in that comparison, where anyone can search for what you do, view your
