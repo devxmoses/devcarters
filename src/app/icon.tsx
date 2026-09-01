@@ -6,7 +6,7 @@ export const size = { width: 64, height: 64 };
 export const contentType = "image/png";
 
 const logoBase64 = readFileSync(
-  join(process.cwd(), "public", "logo-mark.png")
+  join(process.cwd(), "public", "logo-mark-square.png")
 ).toString("base64");
 
 export default function Icon() {
