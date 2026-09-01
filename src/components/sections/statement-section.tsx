@@ -97,7 +97,7 @@ export function StatementSection() {
             <div className="mt-6 max-w-lg space-y-4 text-balance text-base leading-relaxed text-ink-fg-muted">
               <p>
                 Customers trust and stay in your business by how easy and stress free it is to get what they want and the quality of service they receive.
-                If the only way to walk or drive around to find your store or start waiting for you to reply back on social media, they would just leave you behind in this modern
+                If the only way to find your store is to walk or drive around or start waiting for you to reply back on social media, they would just leave you behind in this modern
                 era and go with what they can check out from anwyhere they are and at anytime.
               </p>
               <p>
