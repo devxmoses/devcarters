@@ -53,7 +53,7 @@ export function Hero() {
           </Reveal>
 
           <Reveal delay={0.08}>
-            <h1 className="mt-8 max-w-2xl text-balance font-display text-5xl font-semibold leading-[1.05] tracking-tight text-ink-fg sm:text-6xl">
+            <h1 className="mt-8 max-w-2xl text-balance font-display text-4xl font-semibold leading-[1.05] tracking-tight text-ink-fg sm:text-6xl">
               Apps and Web services to make your business look{" "}
               <span className="text-gradient">as capable as it is.</span>
             </h1>
@@ -61,8 +61,7 @@ export function Hero() {
 
           <Reveal delay={0.16}>
             <p className="mt-7 max-w-lg text-balance text-lg leading-relaxed text-ink-fg-muted">
-              Your business needs a place where customers can find you, see
-              what you offer, reach you and order from anywhere. We design and build services for
+              Your business needs a place where customers can find you, and patronize from anywhere. We design and build services for
               businesses that need to move fast in this modern era
             </p>
           </Reveal>

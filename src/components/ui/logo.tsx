@@ -26,7 +26,7 @@ export function Logo({
       <LogoMark />
       <span
         className={cn(
-          "font-display text-3xl font-black tracking-tight text-ink-fg sm:text-4xl",
+          "font-display text-2xl font-black tracking-tight text-ink-fg sm:text-4xl",
           wordmarkClassName
         )}
       >
