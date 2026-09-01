@@ -24,8 +24,8 @@ export function CtaSection() {
             <LinkButton href="/contact" withArrow>
               Start a project
             </LinkButton>
-            <LinkButton href="/services" variant="outline" withArrow>
-              Explore services
+            <LinkButton href="/partners" variant="outline" withArrow>
+              Explore the partner program
             </LinkButton>
           </div>
         </Reveal>

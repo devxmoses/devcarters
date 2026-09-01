@@ -327,17 +327,17 @@ export const faqs = [
   {
     question: "What does a typical project cost?",
     answer:
-      "Most projects start from ₦500,000, though a smaller-scope build can come in lower than that. It depends on scope: a marketing site and a multi-role web application are very different builds. After an initial call we send a fixed-price quote based on a written scope, so you know the number before anything starts.",
+      "It starts from ₦500k+, though a smaller scope build can come in lower than that. A marketing site and a multi-role web application with multiple pages and dashboards are very different builds. After an initial message, we send a fixed-price quote based on a written scope, so you know the number before anything starts.",
   },
   {
     question: "How long does a project take?",
     answer:
-      "Marketing sites typically run 2 to 4 weeks. Web applications and e-commerce builds run 4 to 10 weeks depending on scope. You'll get a realistic timeline as part of the proposal, not an optimistic one.",
+      "Marketing sites typically run 1 to 3 weeks . Web applications and e-commerce builds run 3 to 7 weeks depending on scope. You'll get a realistic timeline as part of the proposal, not an optimistic one.",
   },
   {
     question: "Do you work with businesses outside tech?",
     answer:
-      "Most of our clients aren't software companies. They're service businesses, retailers, clinics, and small teams that need a product to run part of their business. We handle the technical side end to end.",
+      "Most of our clients are not software companies. They are service businesses, retailers, clinics, and small teams that need a product to run part of their business. We handle the technical side end to end.",
   },
   {
     question: "What happens after launch?",

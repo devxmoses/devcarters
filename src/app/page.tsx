@@ -7,7 +7,6 @@ import { WhySection } from "@/components/sections/why-section";
 import { FaqSection } from "@/components/sections/faq-section";
 import { GetStartedSection } from "@/components/sections/get-started-section";
 import { CtaSection } from "@/components/sections/cta-section";
-import { PartnerTeaserSection } from "@/components/sections/partner-teaser-section";
 
 export default function Home() {
   return (
@@ -21,7 +20,6 @@ export default function Home() {
       <FaqSection />
       <GetStartedSection />
       <CtaSection />
-      <PartnerTeaserSection />
     </>
   );
 }
