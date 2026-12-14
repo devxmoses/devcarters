@@ -15,7 +15,7 @@ import {
   TrendingUp,
   type LucideIcon,
 } from "lucide-react";
-import { Backdrop, ButtonLink, Eyebrow, Section, Tag } from "@/components/ui";
+import { AvailabilityPill, Backdrop, ButtonLink, Section, Tag } from "@/components/ui";
 import { faqs, fit, partnership, process, proof, whyOnline, sampleProposal, services, terms } from "@/content/business";
 import { site } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
@@ -42,14 +42,14 @@ export default function BusinessPage() {
       {/* Hero: the offer on the left, what a proposal looks like on the right */}
       <div className="relative isolate -mt-16 overflow-hidden pt-16">
         <Backdrop />
-        <header className="container-page relative pt-12 pb-14 md:pt-20 md:pb-20">
+        <header className="container-page relative pt-10 pb-10 md:pt-16 md:pb-14">
           <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-12">
             <div className="page-enter lg:col-span-7">
-              <Eyebrow index="05">Business</Eyebrow>
-              <h1 className="display mt-7 text-[2.4rem] leading-[1.06] sm:text-[3.4rem] lg:text-[3.1rem] xl:text-[3.6rem]">
-                Websites and apps that <em>run part of your business.</em>
+              <AvailabilityPill />
+              <h1 className="display mt-8 text-[1.65rem] leading-[1.06] min-[380px]:text-[1.8rem] sm:text-[3.1rem] md:text-[3.4rem] lg:text-[2.95rem] xl:text-[3.6rem]">
+                Websites and apps that <em className="text-accent-gradient">run part of your business.</em>
               </h1>
-              <p className="mt-7 max-w-xl text-lg leading-relaxed text-fg-muted">
+              <p className="mt-8 max-w-xl text-lg leading-relaxed text-fg-muted">
                 Your business needs a place where customers can find you and buy from anywhere, at any time. I design,
                 build and support it, at a price agreed before work starts.
               </p>

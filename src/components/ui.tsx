@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
@@ -104,10 +105,40 @@ export function Availability({ className }: { className?: string }) {
   );
 }
 
-/** Signal lanes + ambient light behind hero areas. Decorative only. */
+/** "Open to new roles" pill with avatar and name, shown above every hero heading. */
+export function AvailabilityPill({ className }: { className?: string }) {
+  if (!site.availability.open) return null;
+  return (
+    <Link
+      href="/contact"
+      className={cn(
+        "group inline-flex items-center gap-2.5 rounded-full border border-line bg-surface/80 py-1 pr-3.5 pl-1 text-sm shadow-[0_1px_2px_rgb(20_20_19/0.05)] backdrop-blur-sm transition-colors hover:border-line-strong",
+        className,
+      )}
+    >
+      <span className="inline-flex items-center gap-1.5 rounded-full bg-ok-soft px-2.5 py-0.5 text-xs font-medium text-ok">
+        <span aria-hidden className="pulse-dot relative inline-block size-1.5 rounded-full bg-ok text-ok" />
+        {site.availability.label}
+      </span>
+      <span className="flex items-center gap-2 text-fg-muted">
+        <Image
+          src="/images/moses-oparah-avatar.jpg"
+          alt=""
+          width={48}
+          height={48}
+          className="size-6 rounded-full border border-line object-cover"
+        />
+        {site.name}
+      </span>
+      <ArrowRight aria-hidden className="size-3.5 text-fg-muted transition-transform group-hover:translate-x-0.5" />
+    </Link>
+  );
+}
+
+/** Signal lanes + ambient light behind hero areas. Decorative only; desktop only, mobile gets a clean flat background. */
 export function Backdrop({ className }: { className?: string }) {
   return (
-    <div aria-hidden className={cn("pointer-events-none absolute inset-0 -z-10", className)}>
+    <div aria-hidden className={cn("pointer-events-none absolute inset-0 -z-10 hidden md:block", className)}>
       <SignalLanes origin="top-right" />
       <div className="glow -top-40 right-[-10%] h-[34rem] w-[34rem] md:right-[5%]" />
       <div className="glow glow-cool top-10 -left-40 h-[28rem] w-[28rem]" />

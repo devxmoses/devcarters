@@ -3,7 +3,7 @@ import { Activity, ArrowRight, ShieldCheck } from "lucide-react";
 import { ProjectFeature } from "@/components/project-card";
 import { SkillsGrid, SkillsLegend } from "@/components/skills-grid";
 import { PipelinePanel } from "@/components/pipeline-panel";
-import { Backdrop, ButtonLink, Eyebrow, ResumeLink, Section } from "@/components/ui";
+import { AvailabilityPill, Backdrop, ButtonLink, ResumeLink, Section } from "@/components/ui";
 import { Timeline } from "@/components/timeline";
 import { capabilityGroups } from "@/content/capabilities";
 import { roles } from "@/content/experience";
@@ -36,25 +36,22 @@ export default function SoftwareEngineeringPage() {
       {/* Hero: the offer on the left, the engineering disciplines (animated) on the right */}
       <div className="grain relative isolate -mt-16 overflow-hidden pt-16">
         <Backdrop />
-        <header className="container-page relative pt-12 pb-14 md:pt-20 md:pb-20">
+        <header className="container-page relative pt-10 pb-10 md:pt-16 md:pb-14">
           <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-12">
             <div className="page-enter lg:col-span-7">
-              <Eyebrow index="02">Software engineering</Eyebrow>
-              <h1 className="display mt-7 text-[2.4rem] leading-[1.06] sm:text-[3.4rem] lg:text-[3.1rem] xl:text-[3.6rem]">
-                Software that holds up, <em>from the database to the language model.</em>
+              <AvailabilityPill />
+              <h1 className="display mt-8 text-[1.65rem] leading-[1.06] min-[380px]:text-[1.8rem] sm:text-[3.1rem] md:text-[3.4rem] lg:text-[2.95rem] xl:text-[3.6rem]">
+                Software that holds up,{" "}
+                <em className="text-accent-gradient">from the database to the language model.</em>
               </h1>
-              <p className="mt-7 max-w-xl text-lg leading-relaxed text-fg-muted">
+              <p className="mt-8 max-w-xl text-lg leading-relaxed text-fg-muted">
                 I build full-stack products in TypeScript, with Node.js backends on PostgreSQL and Next.js interfaces,
                 and AI services in Python that put LLMs to practical work. Then I test and measure whether they actually
                 work.
               </p>
               <div className="mt-9 flex flex-wrap items-center gap-3">
                 <ButtonLink href="#featured">See the projects</ButtonLink>
-                <ButtonLink href="/contact" variant="secondary" icon="none">
-                  Get in touch
-                </ButtonLink>
                 <ResumeLink version="software-engineer" label="Resume" />
-                <ResumeLink version="ai-engineer" label="AI resume" />
               </div>
             </div>
 

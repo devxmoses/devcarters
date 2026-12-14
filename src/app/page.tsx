@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, ShieldCheck } from "lucide-react";
 import { DisciplinePanel } from "@/components/discipline-panel";
@@ -7,7 +6,7 @@ import { SkillsGrid, SkillsLegend } from "@/components/skills-grid";
 import { StackGroups } from "@/components/stack-groups";
 import { PrincipleNote, StepGrid } from "@/components/step-grid";
 import { Timeline } from "@/components/timeline";
-import { Backdrop, ButtonLink, ResumeLink, Section } from "@/components/ui";
+import { AvailabilityPill, Backdrop, ButtonLink, ResumeLink, Section } from "@/components/ui";
 import { capabilityGroups } from "@/content/capabilities";
 import { engineeringSteps, writeDownWhy } from "@/content/engineering";
 import { education, experience } from "@/content/experience";
@@ -35,47 +34,16 @@ export default function HomePage() {
         <section aria-labelledby="hero-title" className="container-page relative pt-10 pb-10 md:pt-16 md:pb-14">
           <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-12">
             <div className="page-enter lg:col-span-7">
-              {site.availability.open && (
-                <Link
-                  href="/contact"
-                  className="group inline-flex items-center gap-2.5 rounded-full border border-line bg-surface/80 py-1 pr-3.5 pl-1 text-sm shadow-[0_1px_2px_rgb(20_20_19/0.05)] backdrop-blur-sm transition-colors hover:border-line-strong"
-                >
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-ok-soft px-2.5 py-0.5 text-xs font-medium text-ok">
-                    <span aria-hidden className="pulse-dot relative inline-block size-1.5 rounded-full bg-ok text-ok" />
-                    {site.availability.label}
-                  </span>
-                  <span className="flex items-center gap-2 text-fg-muted">
-                    <Image
-                      src="/images/moses-oparah-avatar.jpg"
-                      alt=""
-                      width={48}
-                      height={48}
-                      className="size-6 rounded-full border border-line object-cover"
-                    />
-                    {site.name}
-                  </span>
-                  <ArrowRight
-                    aria-hidden
-                    className="size-3.5 text-fg-muted transition-transform group-hover:translate-x-0.5"
-                  />
-                </Link>
-              )}
+              <AvailabilityPill />
               <h1
                 id="hero-title"
                 className="display mt-8 text-[1.65rem] leading-[1.06] min-[380px]:text-[1.8rem] sm:text-[3.1rem] md:text-[3.4rem] lg:text-[2.95rem] xl:text-[3.6rem]"
               >
                 {site.headline.lead}{" "}
-                <em>
-                  {/* Keep compound terms like "full-stack" from breaking at the hyphen */}
-                  {site.headline.emphasis.split(/(\S*-\S*)/).map((part, i) =>
-                    part.includes("-") ? (
-                      <span key={i} className="whitespace-nowrap">
-                        {part}
-                      </span>
-                    ) : (
-                      part
-                    ),
-                  )}
+                <em className="text-accent-gradient">
+                  {/* Non-breaking hyphens keep "full-stack" on one line without nested
+                      spans, which Safari leaves unpainted inside background-clip: text. */}
+                  {site.headline.emphasis.replace(/-/g, "\u2011")}
                 </em>
               </h1>
               <p className="mt-8 max-w-xl text-lg leading-relaxed text-fg-muted">{site.intro}</p>
@@ -85,7 +53,6 @@ export default function HomePage() {
                 <ButtonLink href="/contact" variant="secondary" icon="none">
                   Get in touch
                 </ButtonLink>
-                <ResumeLink />
               </div>
 
               <div className="mt-10 border-t border-line pt-6">

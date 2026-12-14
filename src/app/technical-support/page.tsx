@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight, FileSearch } from "lucide-react";
 import { StackGroups } from "@/components/stack-groups";
 import { SupportTicket } from "@/components/support-ticket";
-import { Backdrop, ButtonLink, Eyebrow, LevelBadge, ResumeLink, Section } from "@/components/ui";
+import { AvailabilityPill, Backdrop, ButtonLink, LevelBadge, ResumeLink, Section } from "@/components/ui";
 import { Timeline } from "@/components/timeline";
 import { capabilityGroups } from "@/content/capabilities";
 import { roles } from "@/content/experience";
@@ -63,34 +63,29 @@ export default function SupportPage() {
       {/* Hero: written for support hiring managers who land here first */}
       <div className="grain relative isolate -mt-16 overflow-hidden pt-16">
         <Backdrop />
-        <header className="container-page relative pt-12 pb-14 md:pt-20 md:pb-20">
+        <header className="container-page relative pt-10 pb-10 md:pt-16 md:pb-14">
           <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-12">
             <div className="page-enter lg:col-span-7">
-              <Eyebrow index="01">Technical support</Eyebrow>
-              <h1 className="display mt-7 text-[2.4rem] leading-[1.06] sm:text-[3.4rem] lg:text-[3.1rem] xl:text-[3.6rem]">
-                I take non-technical users&rsquo; issues from first ticket to root cause and a verified fix,{" "}
-                <em>keeping them informed throughout.</em>
+              <AvailabilityPill />
+              <h1 className="display mt-8 text-[1.65rem] leading-[1.06] min-[380px]:text-[1.8rem] sm:text-[3.1rem] md:text-[3.4rem] lg:text-[2.95rem] xl:text-[3.6rem]">
+                I take users&rsquo; issues from first ticket to a verified fix,{" "}
+                <em className="text-accent-gradient">keeping them informed throughout.</em>
               </h1>
-              <p className="mt-7 max-w-xl text-lg leading-relaxed text-fg-muted">
-                I handle technical customer support from triage to resolution, prioritising each ticket, reading the
-                logs, reproducing the bug and finding the root cause. I then fix, verify and escalate with evidence,
-                keeping the customer updated at every stage and documenting each fix so the next one is faster.
+              <p className="mt-8 max-w-xl text-lg leading-relaxed text-fg-muted">
+                I triage and prioritise each ticket, read the logs, reproduce the bug and find the root cause. Then I
+                fix, verify or escalate with evidence, keep the customer updated and document the fix so the next one is
+                faster.
               </p>
 
               <div className="mt-9 flex flex-wrap items-center gap-3">
                 <ButtonLink href="/contact">Discuss a support role</ButtonLink>
                 <ResumeLink version="technical-support" />
-                <ButtonLink href="#method" variant="ghost" icon="none">
-                  How I troubleshoot
-                </ButtonLink>
               </div>
 
               <div className="mt-10 border-t border-line pt-6">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <p className="label">Tools &amp; systems</p>
-                  <p className="text-xs text-fg-muted">
-                    {site.availability.label} · {site.workPreference}
-                  </p>
+                  <p className="text-xs text-fg-muted">{site.workPreference}</p>
                 </div>
                 <StackGroups groups={supportStack} className="mt-3" />
               </div>

@@ -11,7 +11,7 @@ export function SiteHeader() {
     <HeaderShell>
       <Link href="/" className="group flex items-center gap-3" aria-label={`${site.name}, home`}>
         <Monogram className="size-7 text-fg transition-transform duration-300 group-hover:-rotate-6" />
-        <span className="hidden text-[0.9375rem] font-medium tracking-[-0.01em] sm:inline">{site.name}</span>
+        <span className="text-[0.9375rem] font-medium tracking-[-0.01em]">{site.name}</span>
       </Link>
 
       <nav aria-label="Primary" className="hidden xl:block">
