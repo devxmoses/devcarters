@@ -129,7 +129,7 @@ export function TraceHero({ className }: { className?: string }) {
       >
         <span>
           A real bug from{" "}
-          <Link href="/work/nuvita" className="link-underline text-fg">
+          <Link href="/works/nuvita" className="link-underline text-fg">
             Nuvita
           </Link>
           , traced from report to prevention.

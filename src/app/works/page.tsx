@@ -6,22 +6,25 @@ import { site } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
-  title: "Work",
+  title: "Works",
   description:
     "Engineering case studies: a multi-vendor marketplace API, a double-entry payments ledger, AI document extraction with RAG, and more.",
-  path: "/work",
+  path: "/works",
 });
 
 export default function WorkPage() {
-  const featured = projects.filter((p) => p.featured);
+  // Featured projects in this order; any other featured project follows.
+  const order = ["nuvita", "hercules-support", "reventam", "omniledger", "klick-autos", "skinrx", "sensedoc"];
+  const rank = (slug: string) => (order.includes(slug) ? order.indexOf(slug) : order.length);
+  const featured = projects.filter((p) => p.featured).sort((a, b) => rank(a.slug) - rank(b.slug));
   return (
     <>
       <PageHeader
-        index="01"
-        eyebrow="Work"
+        index="03"
+        eyebrow="Works"
         title={
           <>
-            Things I&rsquo;ve built, <em className="text-fg-muted">and why they&rsquo;re built that way.</em>
+            Things I&rsquo;ve built, <em>and why they&rsquo;re built that way.</em>
           </>
         }
         lede="Case studies, not thumbnails. Each covers the problem, my contribution, the decisions, the architecture and what went wrong along the way. Source code and write-ups are public."

@@ -125,7 +125,7 @@ export type IncidentReport = {
 export const incident: IncidentReport = {
   id: "NUV-INC-01",
   title: "Duplicate cart lines for products without variants",
-  source: { label: "Nuvita incident reports", href: "/work/nuvita" },
+  source: { label: "Nuvita incident reports", href: "/works/nuvita" },
   fields: [
     { label: "Symptom", value: "The same product could appear twice as separate lines in one cart." },
     {
@@ -314,7 +314,7 @@ export type SupportCase = {
  * ticket and be handled. Source: the hercules-support case study.
  */
 export const supportCase = {
-  href: "/work/hercules-support",
+  href: "/works/hercules-support",
   report: "/work/hercules-support/report.pdf",
   cases: [
     {

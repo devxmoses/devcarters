@@ -1,9 +1,10 @@
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
-import { ArrowRight, ArrowUpRight, Download, FileText } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { site } from "@/content/site";
 import { levelMeta, type Level } from "@/content/capabilities";
 import { cn } from "@/lib/utils";
+import { SignalLanes } from "./signal-lanes";
 
 type Variant = "primary" | "secondary" | "ghost";
 
@@ -68,23 +69,24 @@ export function ResumeLink({
   variant = "secondary",
   className,
   version,
+  label = "Resume",
 }: {
   variant?: Variant;
   className?: string;
   version?: ResumeId;
+  /** Button text when `version` is set, e.g. when a page offers more than one CV. */
+  label?: string;
 }) {
   const cv = version && site.resume.versions.find((v) => v.id === version);
   if (cv)
     return (
       <a href={cv.pdf} download className={cn(base, variants[variant], className)}>
-        <Download aria-hidden className="size-4" />
-        Download resume
+        {label}
         <span className="sr-only"> ({cv.label}, PDF)</span>
       </a>
     );
   return (
     <Link href={site.resume.page} className={cn(base, variants[variant], className)}>
-      <FileText aria-hidden className="size-4" />
       Resume
     </Link>
   );
@@ -106,6 +108,9 @@ export function Availability({ className }: { className?: string }) {
 export function Backdrop({ className }: { className?: string }) {
   return (
     <div aria-hidden className={cn("pointer-events-none absolute inset-0 -z-10", className)}>
+      <SignalLanes origin="top-right" />
+      <div className="glow -top-40 right-[-10%] h-[34rem] w-[34rem] md:right-[5%]" />
+      <div className="glow glow-cool top-10 -left-40 h-[28rem] w-[28rem]" />
       <div className="absolute inset-x-0 bottom-0 h-24 bg-linear-to-b from-transparent to-bg" />
     </div>
   );

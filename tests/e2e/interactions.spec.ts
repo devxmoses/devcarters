@@ -25,8 +25,8 @@ test.describe("navigation", () => {
     await expect(page.getByRole("button", { name: "Open menu" })).toBeFocused();
 
     await page.getByRole("button", { name: "Open menu" }).click();
-    await menu.getByRole("link", { name: /Capabilities/ }).click();
-    await expect(page).toHaveURL("/capabilities");
+    await menu.getByRole("link", { name: /Technical Support/ }).click();
+    await expect(page).toHaveURL("/technical-support");
     await expect(menu).toBeHidden();
   });
 
@@ -53,7 +53,7 @@ test("theme toggle switches and persists across reloads", async ({ page }) => {
 });
 
 test("project filtering updates the list and the URL", async ({ page }) => {
-  await page.goto("/work");
+  await page.goto("/works");
   const index = page.locator("section", { has: page.getByRole("heading", { name: "Project index" }) });
   const rows = index.locator("article");
   await expect(rows).toHaveCount(9);
@@ -67,7 +67,7 @@ test("project filtering updates the list and the URL", async ({ page }) => {
   await expect(rows).toHaveCount(9);
 
   // Deep link restores the filter
-  await page.goto("/work#backend");
+  await page.goto("/works#backend");
   await expect(
     page
       .locator("section", { has: page.getByRole("heading", { name: "Project index" }) })
@@ -76,15 +76,15 @@ test("project filtering updates the list and the URL", async ({ page }) => {
 });
 
 test("case study navigation and external links", async ({ page }) => {
-  await page.goto("/work");
+  await page.goto("/works");
   await page.getByRole("link", { name: "OmniLedger" }).first().click();
-  await expect(page).toHaveURL("/work/omniledger");
+  await expect(page).toHaveURL("/works/omniledger");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("OmniLedger");
   const repo = page.getByRole("link", { name: /devxmoses\/omniledger/ });
   await expect(repo).toHaveAttribute("href", "https://github.com/devxmoses/omniledger");
   await expect(repo).toHaveAttribute("target", "_blank");
   await page.getByRole("link", { name: /Next.*SenseDoc/ }).click();
-  await expect(page).toHaveURL("/work/sensedoc");
+  await expect(page).toHaveURL("/works/sensedoc");
 });
 
 test("support page lists the eight method steps above the playbooks", async ({ page }) => {

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ButtonLink, PageHeader, ResumeLink, Section } from "@/components/ui";
 import { independentWork } from "@/content/experience";
@@ -49,11 +50,11 @@ export default function AboutPage() {
   return (
     <>
       <PageHeader
-        index="06"
+        index="04"
         eyebrow="About"
         title={
           <>
-            I care about the system, <em className="text-accent-ink">and the person using it.</em>
+            I care about the system, <em>and the person using it.</em>
           </>
         }
       />
@@ -62,11 +63,28 @@ export default function AboutPage() {
         <div className="grid gap-10 border-t border-line pt-12 md:grid-cols-12 md:gap-10">
           <div className="md:col-span-3">
             <p className="label">Background</p>
+            <figure className="mt-6 max-w-xs md:max-w-none">
+              <div className="overflow-hidden rounded-2xl border border-line bg-bg-elevated shadow-float">
+                <Image
+                  src="/images/moses-oparah.jpg"
+                  alt={`Portrait of ${site.name}`}
+                  width={960}
+                  height={1200}
+                  sizes="(min-width: 768px) 22vw, 320px"
+                  preload
+                  className="h-auto w-full"
+                />
+              </div>
+              <figcaption className="mt-3 font-mono text-[0.6875rem] text-fg-muted">
+                {site.name}
+                {site.location ? ` · ${site.location}` : ""}
+              </figcaption>
+            </figure>
           </div>
           <div className="space-y-6 text-lg leading-relaxed text-fg-muted md:col-span-8">
             <p>
               <span className="text-fg">I&rsquo;m {site.name}, a software engineer who works across the stack.</span> I
-              build backend services in TypeScript and NestJS on PostgreSQL, interfaces in React and Next.js, and AI
+              build backend services in TypeScript and Node.js on PostgreSQL, interfaces in React and Next.js, and AI
               services in Python. The projects I&rsquo;m proudest of are the ones where correctness really matters: a
               ledger that refuses unbalanced money, a marketplace checkout that is all-or-nothing, a document pipeline
               that won&rsquo;t guess a product SKU.
@@ -138,7 +156,7 @@ export default function AboutPage() {
           ))}
         </ol>
         <div className="mt-10 flex flex-wrap gap-3">
-          <ButtonLink href="/experience" variant="secondary">
+          <ButtonLink href="/#experience" variant="secondary">
             Full experience
           </ButtonLink>
           <ResumeLink />

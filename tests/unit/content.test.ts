@@ -12,7 +12,7 @@ const routes = new Set([
   "/contact",
   "/resume",
   ...navigation.map((n) => n.href),
-  ...projects.map((p) => `/work/${p.slug}`),
+  ...projects.map((p) => `/works/${p.slug}`),
 ]);
 
 describe("content integrity", () => {

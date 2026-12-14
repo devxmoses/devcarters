@@ -1,12 +1,17 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, ShieldCheck } from "lucide-react";
-import { DisciplineRail } from "@/components/discipline-rail";
-import { ProjectFeature, ProjectRow } from "@/components/project-card";
+import { DisciplinePanel } from "@/components/discipline-panel";
+import { ProjectFeature } from "@/components/project-card";
+import { SkillsGrid, SkillsLegend } from "@/components/skills-grid";
 import { StackGroups } from "@/components/stack-groups";
-import { TraceHero } from "@/components/trace-hero";
+import { PrincipleNote, StepGrid } from "@/components/step-grid";
+import { Timeline } from "@/components/timeline";
 import { Backdrop, ButtonLink, ResumeLink, Section } from "@/components/ui";
 import { capabilityGroups } from "@/content/capabilities";
-import { projects } from "@/content/projects";
+import { engineeringSteps, writeDownWhy } from "@/content/engineering";
+import { education, experience } from "@/content/experience";
+import { getProject } from "@/content/projects";
 import { site, tracks } from "@/content/site";
 import { method } from "@/content/support";
 
@@ -16,14 +21,16 @@ const heroStack = [
   { label: "Cloud", items: ["AWS", "Cloudflare", "Vercel", "Docker"] },
 ];
 
+/** Projects on the home page, in this order. The Work page uses each project's `featured` flag. */
+const homeFeatured = ["nuvita", "hercules-support", "reventam", "omniledger", "klick-autos"];
+
 export default function HomePage() {
-  const featured = projects.filter((p) => p.featured);
-  const more = projects.filter((p) => !p.featured);
+  const featured = homeFeatured.map((slug) => getProject(slug)).filter((p) => p !== undefined);
 
   return (
     <>
       {/* Hero */}
-      <div className="relative isolate -mt-16 overflow-hidden pt-16">
+      <div className="grain relative isolate -mt-16 overflow-hidden pt-16">
         <Backdrop />
         <section aria-labelledby="hero-title" className="container-page relative pt-10 pb-10 md:pt-16 md:pb-14">
           <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-12">
@@ -37,7 +44,16 @@ export default function HomePage() {
                     <span aria-hidden className="pulse-dot relative inline-block size-1.5 rounded-full bg-ok text-ok" />
                     {site.availability.label}
                   </span>
-                  <span className="text-fg-muted">{site.name}</span>
+                  <span className="flex items-center gap-2 text-fg-muted">
+                    <Image
+                      src="/images/moses-oparah-avatar.jpg"
+                      alt=""
+                      width={48}
+                      height={48}
+                      className="size-6 rounded-full border border-line object-cover"
+                    />
+                    {site.name}
+                  </span>
                   <ArrowRight
                     aria-hidden
                     className="size-3.5 text-fg-muted transition-transform group-hover:translate-x-0.5"
@@ -49,7 +65,7 @@ export default function HomePage() {
                 className="display mt-8 text-[1.65rem] leading-[1.06] min-[380px]:text-[1.8rem] sm:text-[3.1rem] md:text-[3.4rem] lg:text-[2.95rem] xl:text-[3.6rem]"
               >
                 {site.headline.lead}{" "}
-                <em className="text-accent-gradient">
+                <em>
                   {/* Keep compound terms like "full-stack" from breaking at the hyphen */}
                   {site.headline.emphasis.split(/(\S*-\S*)/).map((part, i) =>
                     part.includes("-") ? (
@@ -65,11 +81,11 @@ export default function HomePage() {
               <p className="mt-8 max-w-xl text-lg leading-relaxed text-fg-muted">{site.intro}</p>
 
               <div className="mt-9 flex flex-wrap items-center gap-3">
-                <ButtonLink href="/work">View my work</ButtonLink>
+                <ButtonLink href="/works">View my work</ButtonLink>
                 <ButtonLink href="/contact" variant="secondary" icon="none">
                   Get in touch
                 </ButtonLink>
-                <ResumeLink variant="ghost" />
+                <ResumeLink />
               </div>
 
               <div className="mt-10 border-t border-line pt-6">
@@ -88,7 +104,7 @@ export default function HomePage() {
                 aria-hidden
                 className="absolute inset-x-4 top-4 -bottom-2.5 rounded-xl border border-line bg-surface/85"
               />
-              <TraceHero className="relative" />
+              <DisciplinePanel items={tracks} className="relative" />
 
               <div
                 aria-hidden
@@ -119,31 +135,6 @@ export default function HomePage() {
         </section>
       </div>
 
-      {/* Disciplines: horizontal stacking rail on a tinted band with margin columns */}
-      <div className="relative isolate mt-10 overflow-hidden md:mt-16">
-        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-          {/* Tinted band that fades in and out at its edges */}
-          <div className="absolute inset-0 bg-linear-to-b from-transparent from-30% via-band via-60% to-transparent" />
-          {/* Hairlines that frame the band */}
-          <div className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-line-strong to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 h-px bg-linear-to-r from-transparent via-line-strong to-transparent" />
-        </div>
-        <section aria-labelledby="disciplines-heading" className="container-page pt-16 pb-14 md:pt-24 md:pb-20">
-          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-            <div>
-              <p className="label">01 · What I do</p>
-              <h2 id="disciplines-heading" className="display mt-5 max-w-4xl text-4xl md:text-5xl">
-                One engineer, five disciplines. They all start with understanding the system.
-              </h2>
-            </div>
-          </div>
-
-          <div className="mt-12">
-            <DisciplineRail items={tracks} />
-          </div>
-        </section>
-      </div>
-
       {/* Selected work */}
       <section aria-labelledby="work-heading" className="container-page">
         <div
@@ -151,7 +142,7 @@ export default function HomePage() {
           className="flex flex-col gap-4 border-t border-line pt-14 md:flex-row md:items-end md:justify-between md:pt-20"
         >
           <div>
-            <p className="label">02 · Selected work</p>
+            <p className="label">01 · Selected work</p>
             <h2 id="work-heading" className="display mt-5 text-4xl md:text-5xl">
               Engineering case studies
             </h2>
@@ -162,77 +153,86 @@ export default function HomePage() {
         </div>
         <div className="mt-10">
           {featured.map((p, i) => (
-            <ProjectFeature key={p.slug} project={p} index={i} />
-          ))}
-          {more.map((p) => (
-            <ProjectRow key={p.slug} project={p} />
+            <ProjectFeature key={p.slug} project={p} index={i} compact />
           ))}
         </div>
         <div className="border-t border-line pt-8">
-          <ButtonLink href="/work" variant="secondary">
+          <ButtonLink href="/works" variant="secondary">
             All projects
           </ButtonLink>
         </div>
       </section>
 
-      {/* Method */}
+      {/* Experience: every role, engineering and support combined */}
       <Section
-        id="method"
-        label="03 · How I troubleshoot"
+        id="experience"
+        label="02 · Experience"
         className="mt-14 md:mt-20"
-        title="Reproduce. Isolate. Find the real cause. Write it down."
-        intro="The same method works for a user who can't sign in and for a race condition in a payments ledger. It's what makes me useful in a support queue and careful in a codebase."
+        title="Where I&rsquo;ve worked"
+        intro="Engineering and technical support, often in the same role."
       >
-        <ol
-          data-reveal-stagger
-          className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line shadow-[0_1px_2px_rgb(20_20_19/0.04)] sm:grid-cols-4"
-        >
-          {method.map((step, i) => (
-            <li key={step.id} className="spotlight relative bg-surface p-5">
-              {/* Progress rail: the accent strengthens as the method advances */}
-              <span
-                aria-hidden
-                className="absolute inset-x-0 top-0 h-[2px] bg-linear-to-r from-accent to-transparent"
-                style={{ opacity: 0.2 + i * 0.1 }}
-              />
-              <span className="label text-accent-ink">{String(i + 1).padStart(2, "0")}</span>
-              <p className="mt-3 font-medium">{step.verb}</p>
-              <p className="mt-1 text-sm leading-snug text-fg-muted">{step.goal}</p>
-            </li>
-          ))}
-        </ol>
+        <Timeline entries={experience} />
+        {education.length > 0 && (
+          <ul className="mt-12 border-t border-line">
+            {education.map((e) => (
+              <li
+                key={e.qualification}
+                className="flex flex-wrap items-baseline justify-between gap-2 border-b border-line py-4"
+              >
+                <span className="font-medium">{e.qualification}</span>
+                <span className="text-sm text-fg-muted">
+                  {e.institution} · {e.period}
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
         <div className="mt-8">
-          <ButtonLink href="/technical-support" variant="secondary">
-            The full support method
+          <ResumeLink />
+        </div>
+      </Section>
+
+      {/* Skills: every capability group, with what's shown in a public project marked */}
+      <Section
+        id="skills"
+        label="03 · Skills"
+        title="Skills across support, engineering and AI"
+        intro={<SkillsLegend />}
+      >
+        <SkillsGrid groups={capabilityGroups} />
+      </Section>
+
+      {/* How I engineer software: same card grid as troubleshooting, so the two read as a pair */}
+      <Section
+        id="engineering"
+        label="04 · How I engineer software"
+        className="mt-14 md:mt-20"
+        title="Understand. Model the rules. Design for failure. Write down why."
+        intro="The same habits whether it's a checkout, a payments ledger or an AI feature: correct first, then fast, and easy for the next person to change."
+      >
+        <StepGrid steps={engineeringSteps} />
+        <div className="mt-8">
+          <PrincipleNote headline={writeDownWhy.headline} body={writeDownWhy.body} />
+        </div>
+        <div className="mt-8">
+          <ButtonLink href="/software-engineering#how-i-work" variant="secondary">
+            How I engineer software
           </ButtonLink>
         </div>
       </Section>
 
-      {/* Capabilities summary */}
+      {/* Method */}
       <Section
-        id="capabilities"
-        label="04 · Capabilities"
-        title="Breadth where it helps, depth where it counts."
-        intro="Every capability is marked as demonstrated in a public project, with a link to it, or hands-on in practice."
+        id="method"
+        label="05 · How I troubleshoot"
+        className="mt-14 md:mt-20"
+        title="Reproduce. Isolate. Find the real cause. Write it down."
+        intro="The same method works for a user who can't sign in and for a race condition in a payments ledger. It's what makes me useful in a support queue and careful in a codebase."
       >
-        <ul data-reveal-stagger className="grid gap-x-10 sm:grid-cols-2">
-          {capabilityGroups.map((g) => {
-            const shown = g.items.filter((i) => i.level === "demonstrated").slice(0, 4);
-            const list = shown.length > 0 ? shown : g.items.slice(0, 4);
-            return (
-              <li key={g.id} className="border-t border-line py-5">
-                <Link href={`/capabilities#${g.id}`} className="group flex items-baseline justify-between gap-4">
-                  <span className="font-medium transition-colors group-hover:text-accent-ink">{g.title}</span>
-                  <span className="font-mono text-[0.6875rem] text-fg-muted">{g.items.length} areas</span>
-                </Link>
-                <p className="mt-1.5 text-sm text-fg-muted">{list.map((i) => i.name).join(" · ")}</p>
-              </li>
-            );
-          })}
-        </ul>
+        <StepGrid steps={method} />
         <div className="mt-8">
-          <ButtonLink href="/capabilities" variant="secondary">
-            All capabilities, with evidence
+          <ButtonLink href="/technical-support" variant="secondary">
+            The full support method
           </ButtonLink>
         </div>
       </Section>
@@ -243,10 +243,9 @@ export default function HomePage() {
           data-reveal="scale"
           className="relative isolate overflow-hidden rounded-3xl bg-fg px-6 py-14 text-bg shadow-float md:px-14 md:py-20"
         >
-          <p className="label !text-bg/60">05 · Next step</p>
+          <p className="label !text-bg/60">06 · Next step</p>
           <h2 id="cta-heading" className="display mt-5 max-w-3xl text-4xl md:text-6xl">
-            Hiring for engineering, support or AI?{" "}
-            <em className="text-accent dark:text-[#b13a17]">I&rsquo;d like to hear about it.</em>
+            Hiring for engineering, support or AI? <em>I&rsquo;d like to hear about it.</em>
           </h2>
           <div className="mt-9 flex flex-wrap gap-3">
             <Link

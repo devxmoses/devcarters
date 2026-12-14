@@ -3,15 +3,14 @@ import { expect, test } from "@playwright/test";
 
 const pages = [
   "/",
-  "/work",
-  "/work/nuvita",
-  "/work/omniledger",
-  "/work/sensedoc",
-  "/capabilities",
+  "/works",
+  "/works/nuvita",
+  "/works/omniledger",
+  "/works/sensedoc",
   "/technical-support",
-  "/ai",
-  "/experience",
+  "/software-engineering",
   "/about",
+  "/business",
   "/contact",
   "/resume",
 ];
@@ -62,7 +61,7 @@ test("hero tells a recruiter what, who and how to act", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
     "I offer IT and technical support, and build reliable software",
   );
-  await expect(page.getByRole("link", { name: "View my work" })).toHaveAttribute("href", "/work");
+  await expect(page.getByRole("link", { name: "View my work" })).toHaveAttribute("href", "/works");
   await expect(page.getByRole("link", { name: "Get in touch" }).first()).toHaveAttribute("href", "/contact");
   await expect(page.getByRole("link", { name: "Resume", exact: true }).first()).toHaveAttribute("href", "/resume");
   await expect(page.getByText("Open to new roles").first()).toBeVisible();
@@ -89,19 +88,19 @@ test("custom 404 page", async ({ page }) => {
 });
 
 test("unknown case study returns 404", async ({ page }) => {
-  const res = await page.goto("/work/not-a-project");
+  const res = await page.goto("/works/not-a-project");
   expect(res?.status()).toBe(404);
 });
 
 test("SEO endpoints", async ({ request }) => {
   const sitemap = await (await request.get("/sitemap.xml")).text();
-  expect(sitemap).toContain("/work/nuvita");
+  expect(sitemap).toContain("/works/nuvita");
   expect(sitemap).toContain("/technical-support");
   const robots = await (await request.get("/robots.txt")).text();
   expect(robots).toContain("Sitemap:");
   const og = await request.get("/opengraph-image");
   expect(og.headers()["content-type"]).toBe("image/png");
-  const projectOg = await request.get("/work/sensedoc/opengraph-image");
+  const projectOg = await request.get("/works/sensedoc/opengraph-image");
   expect(projectOg.status()).toBe(200);
 });
 

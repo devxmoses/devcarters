@@ -30,7 +30,7 @@ export const site = {
     "I take technical issues from first report to root cause, with clear updates for the person affected. I also build full-stack products in TypeScript, bring LLMs into them, and deliver websites for clients.",
 
   description:
-    "Moses Oparah works across technical and IT support (triage, root cause analysis, escalation), full-stack development (TypeScript, NestJS, Next.js, PostgreSQL) and AI engineering (Python, RAG, LLM integration).",
+    "Moses Oparah works across technical and IT support (triage, root cause analysis, escalation), full-stack development (TypeScript, Node.js, Next.js, PostgreSQL) and AI engineering (Python, RAG, LLM integration).",
 
   availability: {
     /** Set to false to hide the availability indicator everywhere. */
@@ -78,12 +78,11 @@ export const site = {
 } as const;
 
 export const navigation = [
-  { href: "/work", label: "Work" },
-  { href: "/capabilities", label: "Capabilities" },
   { href: "/technical-support", label: "Technical Support" },
-  { href: "/ai", label: "AI" },
-  { href: "/experience", label: "Experience" },
+  { href: "/software-engineering", label: "Software Engineering" },
+  { href: "/works", label: "Works" },
   { href: "/about", label: "About" },
+  { href: "/business", label: "Business" },
 ] as const;
 
 export const tracks = [
@@ -111,8 +110,8 @@ export const tracks = [
     title: "Build",
     discipline: "Full-stack engineering",
     summary:
-      "Products end to end in TypeScript: Next.js and React interfaces on NestJS APIs, with tests that check real behaviour.",
-    href: "/work",
+      "Products end to end in TypeScript: Next.js and React interfaces on Node.js APIs, with tests that check real behaviour.",
+    href: "/works",
     cta: "See the case studies",
     highlights: ["TypeScript", "Next.js", "React", "NestJS", "Testing"],
   },
@@ -123,8 +122,8 @@ export const tracks = [
     discipline: "IT support",
     summary:
       "Keep people and their workplace technology running: devices, operating systems, software, accounts and access, and network connectivity, handled through the help desk.",
-    href: "/capabilities#support",
-    cta: "IT capabilities",
+    href: "/technical-support",
+    cta: "Technical support",
     highlights: ["Help desk", "Hardware & devices", "Accounts & access", "Software & OS", "Networks & connectivity"],
   },
   {
@@ -133,8 +132,8 @@ export const tracks = [
     title: "Architect",
     discipline: "Backend & data",
     summary: "APIs, data models and business rules in PostgreSQL that hold up under concurrency, retries and change.",
-    href: "/capabilities#backend",
-    cta: "Backend capabilities",
+    href: "/software-engineering",
+    cta: "Backend engineering",
     highlights: ["PostgreSQL", "Prisma", "REST APIs", "Auth & RBAC", "Queues"],
   },
   {
@@ -144,7 +143,7 @@ export const tracks = [
     discipline: "AI integration",
     summary:
       "LLMs inside real products: structured extraction, retrieval with citations and tool calling, measured before it ships.",
-    href: "/ai",
+    href: "/software-engineering",
     cta: "AI engineering",
     highlights: ["Python", "LLM APIs", "RAG", "Tool calling", "Evaluation"],
   },

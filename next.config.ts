@@ -37,9 +37,17 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     // The support page moved from /support, then /it-support, to /technical-support.
+    // The AI and Capabilities pages were folded into /software-engineering.
     return [
       { source: "/support", destination: "/technical-support", permanent: true },
       { source: "/it-support", destination: "/technical-support", permanent: true },
+      { source: "/ai", destination: "/software-engineering", permanent: true },
+      { source: "/capabilities", destination: "/software-engineering", permanent: true },
+      // The Work section was renamed to Works.
+      { source: "/work", destination: "/works", permanent: true },
+      { source: "/work/:slug", destination: "/works/:slug", permanent: true },
+      // The Experience page moved into the home page.
+      { source: "/experience", destination: "/#experience", permanent: true },
     ];
   },
   async headers() {

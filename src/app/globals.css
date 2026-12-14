@@ -199,6 +199,27 @@
 
 @layer components {
   /* Soft ambient light. Position with utility classes. */
+  .glow {
+    pointer-events: none;
+    position: absolute;
+    border-radius: 9999px;
+    background: radial-gradient(closest-side, var(--glow), transparent);
+    filter: blur(8px);
+  }
+  .glow-cool {
+    background: radial-gradient(closest-side, var(--glow-cool), transparent);
+  }
+
+  /* Subtle film grain to keep large white areas from feeling flat. */
+  .grain::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    opacity: 0.035;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
 
   /* Accent text with a gentle ink gradient (used on large display type only). */
   .text-accent-gradient {
@@ -437,6 +458,35 @@
   }
 }
 
+/* Accent packets travelling along the background lanes (straight, horizontal). */
+@media (prefers-reduced-motion: no-preference) {
+  .lane-packet {
+    animation: lane-flow var(--dur, 8s) linear infinite;
+    animation-delay: var(--delay, 0s);
+  }
+  @keyframes lane-flow {
+    0% {
+      transform: translateX(-240px);
+      opacity: 0;
+    }
+    12% {
+      opacity: 1;
+    }
+    85% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateX(220px);
+      opacity: 0;
+    }
+  }
+}
+
+[data-theme="dark"] .grain::after {
+  mix-blend-mode: screen;
+  opacity: 0.025;
+}
+
 /* Page entrance: content fades up slightly on each navigation. */
 @media (prefers-reduced-motion: no-preference) {
   .page-enter {
@@ -527,6 +577,71 @@
       transform: scale(1.8);
       opacity: 0;
     }
+  }
+}
+
+/* Hero disciplines panel: rows slide in, then a highlight cycles through them (5 rows × 2s). */
+.dp-focus {
+  opacity: 0;
+}
+.dp-meter {
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dp-row {
+    animation: dp-enter 640ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: var(--enter, 0ms);
+  }
+  @keyframes dp-enter {
+    from {
+      opacity: 0;
+      transform: translateX(14px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .dp-focus {
+    animation: dp-focus 10s linear infinite;
+    animation-delay: var(--focus, 0s);
+  }
+  @keyframes dp-focus {
+    0% {
+      opacity: 0;
+    }
+    2%,
+    18% {
+      opacity: 1;
+    }
+    22%,
+    100% {
+      opacity: 0;
+    }
+  }
+  .dp-meter {
+    animation: dp-meter 10s linear infinite;
+    animation-delay: var(--focus, 0s);
+  }
+  @keyframes dp-meter {
+    0% {
+      transform: scaleX(0);
+      opacity: 1;
+    }
+    19% {
+      transform: scaleX(1);
+      opacity: 1;
+    }
+    23%,
+    100% {
+      transform: scaleX(1);
+      opacity: 0;
+    }
+  }
+  /* Header progress fills once per full cycle, in step with the highlight. */
+  .dp-progress {
+    animation: trace-progress 10s linear 0.8s infinite;
   }
 }
 

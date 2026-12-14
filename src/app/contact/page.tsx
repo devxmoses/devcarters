@@ -31,11 +31,11 @@ export default function ContactPage() {
   return (
     <>
       <PageHeader
-        index="07"
+        index="06"
         eyebrow="Contact"
         title={
           <>
-            Let&rsquo;s talk about <em className="text-accent-ink">what you&rsquo;re building.</em>
+            Let&rsquo;s talk about <em>what you&rsquo;re building.</em>
           </>
         }
         lede="Hiring for an engineering, support or AI role, or have a problem that needs solving? Send a message and it comes straight to my inbox."

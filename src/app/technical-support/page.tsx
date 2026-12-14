@@ -61,15 +61,15 @@ export default function SupportPage() {
   return (
     <>
       {/* Hero: written for support hiring managers who land here first */}
-      <div className="relative isolate -mt-16 overflow-hidden pt-16">
+      <div className="grain relative isolate -mt-16 overflow-hidden pt-16">
         <Backdrop />
         <header className="container-page relative pt-12 pb-14 md:pt-20 md:pb-20">
           <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-12">
             <div className="page-enter lg:col-span-7">
-              <Eyebrow index="03">Technical support</Eyebrow>
+              <Eyebrow index="01">Technical support</Eyebrow>
               <h1 className="display mt-7 text-[2.4rem] leading-[1.06] sm:text-[3.4rem] lg:text-[3.1rem] xl:text-[3.6rem]">
                 I take non-technical users&rsquo; issues from first ticket to root cause and a verified fix,{" "}
-                <em className="text-accent-gradient">keeping them informed throughout.</em>
+                <em>keeping them informed throughout.</em>
               </h1>
               <p className="mt-7 max-w-xl text-lg leading-relaxed text-fg-muted">
                 I handle technical customer support from triage to resolution, prioritising each ticket, reading the
@@ -335,8 +335,7 @@ export default function SupportPage() {
         >
           <p className="label !text-bg/60">Hiring for support?</p>
           <h2 id="support-cta-heading" className="display mt-5 max-w-3xl text-4xl md:text-6xl">
-            Technical support, application support or customer support.{" "}
-            <em className="text-accent dark:text-[#b13a17]">Let&rsquo;s talk.</em>
+            Technical support, application support or customer support. <em>Let&rsquo;s talk.</em>
           </h2>
           <div className="mt-9 flex flex-wrap gap-3">
             <Link
@@ -353,7 +352,7 @@ export default function SupportPage() {
               Download resume <span className="sr-only">({supportCv.label}, PDF)</span>
             </a>
             <Link
-              href="/work"
+              href="/works"
               className="inline-flex h-11 items-center gap-2 rounded-md px-3 text-sm font-medium text-bg/80 transition-colors hover:text-bg"
             >
               See the engineering work

@@ -16,7 +16,7 @@ export default function NotFound() {
             <span className="text-accent-ink">404</span> · Not found
           </p>
           <h1 className="display mt-6 text-6xl md:text-8xl">
-            This page didn&rsquo;t <em className="text-accent-ink">reproduce.</em>
+            This page didn&rsquo;t <em>reproduce.</em>
           </h1>
           <p className="mt-6 max-w-lg text-lg leading-relaxed text-fg-muted">
             The link may be out of date, or the address mistyped. Following my own method, here&rsquo;s where I&rsquo;d

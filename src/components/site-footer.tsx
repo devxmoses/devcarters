@@ -40,7 +40,7 @@ export function SiteFooter() {
             <ul className="mt-4 space-y-2.5 text-sm">
               {projects.map((p) => (
                 <li key={p.slug}>
-                  <Link href={`/work/${p.slug}`} className="text-fg-muted transition-colors hover:text-fg">
+                  <Link href={`/works/${p.slug}`} className="text-fg-muted transition-colors hover:text-fg">
                     {p.name}
                   </Link>
                 </li>

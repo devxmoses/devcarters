@@ -14,7 +14,7 @@ export function SiteHeader() {
         <span className="hidden text-[0.9375rem] font-medium tracking-[-0.01em] sm:inline">{site.name}</span>
       </Link>
 
-      <nav aria-label="Primary" className="hidden lg:block">
+      <nav aria-label="Primary" className="hidden xl:block">
         <NavLinks />
       </nav>
 

@@ -4,7 +4,7 @@ import { projects } from "@/content/projects";
 const known = new Set(projects.map((p) => p.slug));
 
 /**
- * With Partial Prerendering, an unknown /work/[slug] would stream the static
+ * With Partial Prerendering, an unknown /works/[slug] would stream the static
  * shell with a 200 before `notFound()` resolves. Rejecting unknown slugs here,
  * before rendering, guarantees crawlers receive a real 404 status.
  */
@@ -17,5 +17,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: "/work/:slug",
+  matcher: "/works/:slug",
 };

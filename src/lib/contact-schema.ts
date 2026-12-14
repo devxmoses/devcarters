@@ -1,6 +1,13 @@
 import { z } from "zod";
 
-export const topics = ["Full-time role", "Contract or freelance", "Support role", "Something else"] as const;
+export const topics = [
+  "Full-time role",
+  "Contract or freelance",
+  "Support role",
+  "Business project",
+  "Referral partnership",
+  "Something else",
+] as const;
 
 /** Shared by the client (instant feedback) and the server action (authoritative). */
 export const contactSchema = z.object({

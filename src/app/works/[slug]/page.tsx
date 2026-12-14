@@ -15,18 +15,18 @@ export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
 }
 
-export async function generateMetadata({ params }: PageProps<"/work/[slug]">): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<"/works/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const project = getProject(slug);
   if (!project) return { title: "Project not found" };
   return pageMetadata({
     title: `${project.name}: ${project.tagline}`,
     description: project.summary,
-    path: `/work/${project.slug}`,
+    path: `/works/${project.slug}`,
   });
 }
 
-export default async function ProjectPage({ params }: PageProps<"/work/[slug]">) {
+export default async function ProjectPage({ params }: PageProps<"/works/[slug]">) {
   const { slug } = await params;
   const project = getProject(slug);
   if (!project) notFound();
@@ -47,7 +47,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
     name: project.name,
     description: project.summary,
     author: { "@type": "Person", name: site.name, url: site.url },
-    url: `${site.url}/work/${project.slug}`,
+    url: `${site.url}/works/${project.slug}`,
   };
 
   let n = 0;
@@ -57,10 +57,10 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
     <article>
       <header className="container-page page-enter pt-10 pb-12 md:pt-16 md:pb-16">
         <Link
-          href="/work"
+          href="/works"
           className="group inline-flex items-center gap-2 text-sm text-fg-muted transition-colors hover:text-fg"
         >
-          <ArrowLeft aria-hidden className="size-4 transition-transform group-hover:-translate-x-0.5" /> All work
+          <ArrowLeft aria-hidden className="size-4 transition-transform group-hover:-translate-x-0.5" /> All works
         </Link>
 
         <div className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-2">
@@ -304,21 +304,21 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
       <nav aria-label="More case studies" className="container-page mt-6">
         <div className="grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2">
           {prev ? (
-            <Link href={`/work/${prev.slug}`} className="group bg-bg p-6 transition-colors hover:bg-bg-elevated">
+            <Link href={`/works/${prev.slug}`} className="group bg-bg p-6 transition-colors hover:bg-bg-elevated">
               <span className="label inline-flex items-center gap-2">
                 <ArrowLeft aria-hidden className="size-3.5" /> Previous
               </span>
               <span className="display mt-3 block text-3xl group-hover:text-accent-ink">{prev.name}</span>
             </Link>
           ) : (
-            <Link href="/work" className="group bg-bg p-6 transition-colors hover:bg-bg-elevated">
+            <Link href="/works" className="group bg-bg p-6 transition-colors hover:bg-bg-elevated">
               <span className="label">Index</span>
-              <span className="display mt-3 block text-3xl group-hover:text-accent-ink">All work</span>
+              <span className="display mt-3 block text-3xl group-hover:text-accent-ink">All works</span>
             </Link>
           )}
           {next ? (
             <Link
-              href={`/work/${next.slug}`}
+              href={`/works/${next.slug}`}
               className="group bg-bg p-6 text-right transition-colors hover:bg-bg-elevated"
             >
               <span className="label inline-flex items-center gap-2">

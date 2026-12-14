@@ -20,10 +20,14 @@ export type ExperienceEntry = {
   href?: string;
   /** Support-focused version of this role, shown on /technical-support (matches the support CV). */
   support?: Pick<ExperienceEntry, "title" | "summary" | "highlights" | "stack">;
+  /** One-line summary covering both the engineering and the support side, for the combined history. */
+  combinedSummary?: string;
+  /** Which bullets the combined history keeps: indexes into `highlights` and `support.highlights`. */
+  combinedPick?: { engineering: number[]; support: number[] };
 };
 
 /**
- * Employment and freelance roles. Example shape:
+ * Employment roles. Example shape:
  * {
  *   kind: "Employment",
  *   title: "IT Support Specialist",
@@ -41,6 +45,10 @@ export const roles: ExperienceEntry[] = [
     organisation: "Rivers State Law Reports",
     period: "Nov 2025 – Present",
     summary: "Built and run a law reports platform in TypeScript and Python for 1,500+ lawyers.",
+    combinedSummary:
+      "Built and run a law reports platform in TypeScript and Python for 1,500+ lawyers, and provide its Tier 2/3 technical support.",
+    // Pipeline, RAG + LangGraph, evaluation; then repro, triage, known-bug tracking (skips a second 75% claim).
+    combinedPick: { engineering: [1, 2, 3], support: [0, 1, 2] },
     highlights: [
       "Architected the platform so 1,500+ lawyers can search and research across 1,000+ judgments.",
       "Built a document-processing pipeline that turns 1,000+ court judgments into structured, searchable records with 95% field-level accuracy.",
@@ -62,26 +70,16 @@ export const roles: ExperienceEntry[] = [
     },
   },
   {
-    kind: "Freelance",
-    title: "Freelance web developer",
-    organisation: "Klick Autos, Lagos",
-    period: "Nov 2026",
-    summary: "Dealership website for a multi-brand car dealer in Lekki, Lagos.",
-    highlights: [
-      "Static nine-page site with searchable inventory and a pre-rendered SEO page per vehicle.",
-      "Loaded the client's real stock list and applied their monochrome brand direction.",
-      "WhatsApp, call and viewing-request paths on every vehicle.",
-    ],
-    stack: ["HTML", "Tailwind CSS", "JavaScript"],
-    href: "/work/klick-autos",
-  },
-  {
     kind: "Employment",
     title: "Software Developer",
     organisation: "Mega Business Ltd (formerly Primax Solutions)",
     period: "Sep 2023 – Nov 2025",
     location: "Part-time, remote",
     summary: "Full-stack applications and AI features for the company's software products.",
+    combinedSummary:
+      "Full-stack applications, AI features and technical support for the company's software products and their clients.",
+    // 10+ apps, Redis, webhooks; then ticket volume and CSAT, incidents, playbooks.
+    combinedPick: { engineering: [0, 2, 3], support: [0, 2, 3] },
     highlights: [
       "Shipped 10+ full-stack applications in TypeScript, Python, Next.js, Node.js and PostgreSQL, serving 5K+ monthly active users.",
       "Integrated LLM features with LangChain and the Vercel AI SDK, increasing click-through rates by 30%.",
@@ -132,6 +130,27 @@ export const roles: ExperienceEntry[] = [
   },
 ];
 
+/**
+ * Full work history: each role with its engineering and support work combined, under both titles.
+ * Shown on the home page. The Software Engineering and Technical Support pages show one side each.
+ */
+export const experience: ExperienceEntry[] = roles.map((e) =>
+  e.support
+    ? {
+        ...e,
+        title: e.support.title,
+        summary: e.combinedSummary ?? e.summary,
+        highlights: e.combinedPick
+          ? [
+              ...e.combinedPick.engineering.map((i) => e.highlights[i]),
+              ...e.combinedPick.support.map((i) => e.support!.highlights[i]),
+            ]
+          : [...e.highlights, ...e.support.highlights],
+        stack: [...new Set([...(e.stack ?? []), ...(e.support.stack ?? [])])],
+      }
+    : e,
+);
+
 /** Independent engineering, taken from public repositories. */
 export const independentWork: ExperienceEntry[] = [
   {
@@ -142,12 +161,12 @@ export const independentWork: ExperienceEntry[] = [
     summary:
       "Multi-vendor commerce platform with atomic checkout, split fulfilment, Stripe Connect payouts and a built-in support desk.",
     highlights: [
-      "24 NestJS modules and a Next.js 16 web client, with 708 automated tests (601 unit, 107 end-to-end).",
+      "24 Node.js backend modules and a Next.js 16 web client, with 708 automated tests (601 unit, 107 end-to-end).",
       "Support desk with priority-based queue, first-response targets, escalation, customer and order lookup, and system status.",
       "Root-cause write-ups of five real incidents, three reported by customers, each ending in a change that stops it recurring.",
     ],
     stack: ["NestJS", "Next.js", "Prisma", "PostgreSQL", "Redis", "Stripe"],
-    href: "/work/nuvita",
+    href: "/works/nuvita",
   },
   {
     kind: "Independent",
@@ -161,7 +180,7 @@ export const independentWork: ExperienceEntry[] = [
       "CI that runs format, lint, test, build, typecheck and e2e.",
     ],
     stack: ["NestJS", "PostgreSQL", "SQL", "Nx", "GitHub Actions"],
-    href: "/work/omniledger",
+    href: "/works/omniledger",
   },
   {
     kind: "Independent",
@@ -175,7 +194,7 @@ export const independentWork: ExperienceEntry[] = [
       "An evaluation harness measuring accuracy, latency and cost per route.",
     ],
     stack: ["Python", "FastAPI", "LangChain", "pgvector", "Celery"],
-    href: "/work/sensedoc",
+    href: "/works/sensedoc",
   },
   {
     kind: "Independent",
@@ -190,7 +209,7 @@ export const independentWork: ExperienceEntry[] = [
       "Product testing across four builds, and a 29-case test plan covering sign-up, login and data isolation between organisations.",
     ],
     stack: ["Ticket triage", "Escalation", "Help-centre writing", "DevTools"],
-    href: "/work/hercules-support",
+    href: "/works/hercules-support",
   },
   {
     kind: "Independent",
@@ -203,7 +222,7 @@ export const independentWork: ExperienceEntry[] = [
       "Streamed answers after resolving typed tool calls.",
     ],
     stack: ["PyTorch", "Transformers", "FastAPI", "OpenAI"],
-    href: "/work/domain-classifier",
+    href: "/works/domain-classifier",
   },
 ];
 
